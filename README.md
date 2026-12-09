@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03070c,55:0b2a40,100:0a84c6&height=210&section=header&text=Estruturas%20de%20Dados%20%26%20Algoritmos&fontSize=46&fontColor=2ec8ff&fontAlignY=36&desc=Velocidade%20e%20Qualidade%20com%20Estruturas%20de%20Dados%20e%20Algoritmos%20%C2%B7%20DR1-AT&descAlignY=58&descSize=17&descColor=d4e8f5" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:03070c,55:0b2a40,100:0a84c6&height=210&section=header&text=Estruturas%20de%20Dados%20e%20Algoritmos&fontSize=46&fontColor=2ec8ff&fontAlignY=36&desc=Velocidade%20e%20Qualidade%20com%20Estruturas%20de%20Dados%20e%20Algoritmos%20%C2%B7%20DR1-AT&descAlignY=58&descSize=17&descColor=d4e8f5" width="100%" />
 
 # 🧮 Estruturas de Dados e Algoritmos em Python: o Assessment
 
