@@ -4,7 +4,7 @@ import time
 from math import log2
 
 from algoritmos.dinamica import edicao_memo, edicao_pura
-from algoritmos.indexador import (ConsultaInvalida, MotorDeBusca, normalizar, para_posfixa, tokenizar,
+from algoritmos.indexador import (ConsultaInvalida, MotorDeBusca, para_posfixa, tokenizar,
                                   tokens_da_consulta)
 from apresentacao.terminal import cor, decimal, executar_partes, milhar, ok, porcentagem, sim, tabela, titulo
 from dados import CONSULTAS, CONSULTAS_COM_ERRO, CONSULTAS_INVALIDAS, DOCUMENTOS, corpus_sintetico
@@ -24,7 +24,7 @@ def tarefa_1():
     titulo(f"Exercício 12 · Tarefa 1: índice invertido sobre {len(DOCUMENTOS)} documentos definidos em dados.py")
     tabela(["doc", "texto"], [[doc_id, texto] for doc_id, texto in enumerate(DOCUMENTOS)], "><")
     tokens = tokenizar(DOCUMENTOS[3])
-    print(f"tokenizar(doc 3): minúsculas, sem acento, sem pontuação e sem stopwords, com a posição original de cada termo")
+    print("tokenizar(doc 3): minúsculas, sem acento, sem pontuação e sem stopwords, com a posição original de cada termo")
     print("  " + " ".join(f"{termo}@{posicao}" for posicao, termo in tokens))
     m = motor()
     indice = m.indice

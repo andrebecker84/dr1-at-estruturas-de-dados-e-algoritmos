@@ -91,8 +91,8 @@ def tarefa_3():
     tabela(["path stack", "mesmos caminhos do walk", "push = pop", "ponteiros/slots escritos", "saltos", "cópias",
             "ms"], linhas, "<>>>>>>")
     no = sys.getsizeof(_NoCaminho("x", None))
-    print(f"push e pop: O(1) nas duas · montar o caminho: O(d) nas duas, mas a encadeada segue d ponteiros do topo para a "
-          f"base e inverte")
+    print("push e pop: O(1) nas duas · montar o caminho: O(d) nas duas, mas a encadeada segue d ponteiros do topo para a "
+          "base e inverte")
     print(f"memória por nível: nó encadeado {no} bytes contra 8 bytes de uma posição da list (que dobra de tamanho e às "
           "vezes copia tudo, O(1) amortizado)")
     print("a encadeada nunca realoca e permite compartilhar o prefixo entre ramos; a list tem acesso direto e gasta "

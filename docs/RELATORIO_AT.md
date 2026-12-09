@@ -686,7 +686,8 @@ def _chegada(self, t, caractere, nome):
         return self._registrar(t, caractere, "overflow", nome, f"chegada em {nome} recusada: fila cheia "
                                f"{len(fila)}/{fila.capacidade} [{ocupantes}]")
     self._proximo[nome] += 1
-    self._registrar(t, caractere, "chegada", nome, f"{cliente.id} entrou em {nome} ({len(fila)}/{fila.capacidade})")
+    self._registrar(t, caractere, "chegada", nome,
+                    f"{cliente.id} entrou em {nome} ({len(fila)}/{fila.capacidade})")
 
 def _saida(self, t, caractere, nome):
     fila = self.filas[nome]
@@ -697,8 +698,9 @@ def _saida(self, t, caractere, nome):
     self.atendidos += 1
     atendimento = Atendimento(cliente.id, nome, self.atendidos, cliente.chegada, t)
     self.indice.insert(cliente.id, atendimento)
-    self._registrar(t, caractere, "saida", nome, f"{cliente.id} atendido em {nome}, esperou {atendimento.espera} "
-                    f"evento(s), {atendimento.ordem}º atendimento")
+    self._registrar(t, caractere, "saida", nome,
+                    f"{cliente.id} atendido em {nome}, esperou {atendimento.espera} evento(s), "
+                    f"{atendimento.ordem}º atendimento")
 ```
 <!-- /codigo -->
 
