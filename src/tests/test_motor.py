@@ -118,7 +118,8 @@ class TestRanqueamentoESugestao(unittest.TestCase):
     def test_poda_nao_muda_a_resposta(self):
         for termo in ("hahs", "quicksrot", "deqeu", "lsita", "memorizacao", "x", "binaira"):
             com, sem = Metricas(), Metricas()
-            self.assertEqual(self.motor.sugerir(termo, metricas=com), self.motor.sugerir(termo, podar=False, metricas=sem))
+            self.assertEqual(self.motor.sugerir(termo, metricas=com),
+                             self.motor.sugerir(termo, podar=False, metricas=sem))
             self.assertLessEqual(com.chamadas, sem.chamadas)
             sugestao = self.motor.sugerir(termo)
             if sugestao:

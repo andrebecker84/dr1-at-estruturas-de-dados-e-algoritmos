@@ -334,4 +334,5 @@ class Resultado:
 
 class Diagnostico:
     def __init__(self, termos, altura, minima, niveis, equilibrados):
-        self.termos, self.altura, self.minima, self.niveis, self.equilibrados = termos, altura, minima, niveis, equilibrados
+        self.termos, self.altura, self.minima = termos, altura, minima
+        self.niveis, self.equilibrados = niveis, equilibrados

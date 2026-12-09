@@ -66,7 +66,8 @@ def estilo():
 # Variáveis do JupyterLab (valem no Lab e na página exportada pelo nbconvert, cujo body é .jp-Notebook) e
 # seletores do notebook clássico, usado pelo nbviewer. Sem o tema, os blocos escuros continuam legíveis.
 TEMA_CSS = '''
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
 .jp-Notebook, #notebook, #notebook-container {
   --jp-layout-color0: #0a0f1c; --jp-layout-color1: #0a0f1c; --jp-layout-color2: #0f1729; --jp-layout-color3: #111a2e;
   --jp-cell-editor-background: #0a101d; --jp-cell-editor-active-background: #0a101d;
@@ -275,4 +276,5 @@ def mostrar(nome):
 
 
 def legenda_grafico(texto):
-    display(HTML(f'<div style="color:{APAGADO};font-size:12.5px;margin:-4px 0 18px 0;font-family:{SANS}">{texto}</div>'))
+    display(HTML(f'<div style="color:{APAGADO};font-size:12.5px;margin:-4px 0 18px 0;'
+                 f'font-family:{SANS}">{texto}</div>'))

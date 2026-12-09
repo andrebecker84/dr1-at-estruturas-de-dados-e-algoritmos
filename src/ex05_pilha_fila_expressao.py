@@ -4,7 +4,8 @@ import sys
 from apresentacao.terminal import cor, executar_partes, milhar, ok, sim, tabela, titulo
 from estruturas import arvore_expressao as expressao
 from estruturas.metricas import Metricas
-from estruturas.pilha_fila import Queue, QueueOverflowError, QueueUnderflowError, Stack, StackOverflowError, StackUnderflowError
+from estruturas.pilha_fila import (Queue, QueueOverflowError, QueueUnderflowError, Stack, StackOverflowError,
+                                   StackUnderflowError)
 
 EXPRESSAO = "3 4 + 2 * 7 /"
 INVALIDAS = ("", "+", "3 +", "3 4", "3 4 + 5", "3 x +", "1 2 3 + + *")
@@ -22,10 +23,12 @@ def tentar(operacao, *args):
 def tarefa_1():
     titulo("Exercício 5 · Tarefa 1: Stack(3), com overflow e underflow")
     pilha, linhas = Stack(3), []
-    for rotulo, operacao, args in (("push(1)", pilha.push, (1,)), ("push(2)", pilha.push, (2,)), ("push(3)", pilha.push, (3,)),
-                                   ("push(4)", pilha.push, (4,)), ("pop()", pilha.pop, ()), ("pop()", pilha.pop, ()),
-                                   ("pop()", pilha.pop, ()), ("pop()", pilha.pop, ())):
-        linhas.append([rotulo, tentar(operacao, *args), "[" + " ".join(map(str, pilha)) + "]", len(pilha), sim(pilha.verificar())])
+    for rotulo, operacao, args in (("push(1)", pilha.push, (1,)), ("push(2)", pilha.push, (2,)),
+                                   ("push(3)", pilha.push, (3,)), ("push(4)", pilha.push, (4,)),
+                                   ("pop()", pilha.pop, ()), ("pop()", pilha.pop, ()), ("pop()", pilha.pop, ()),
+                                   ("pop()", pilha.pop, ())):
+        linhas.append([rotulo, tentar(operacao, *args), "[" + " ".join(map(str, pilha)) + "]", len(pilha),
+                       sim(pilha.verificar())])
     tabela(["operação", "resultado", "pilha (fundo → topo)", "len", "invariante"], linhas, "<<<>>")
     print()
     titulo("Queue(4) com wraparound: depois da última posição, o fim volta para a posição 0 do array")
@@ -39,7 +42,8 @@ def tarefa_1():
         linhas.append([f"{nome}({valor!r})" if valor else f"{nome}()", resultado, interno, inicio, fim, len(fila),
                        sim(fila.verificar())])
     tabela(["operação", "resultado", "array interno", "início", "fim", "len", "invariante"], linhas, "<<<>>>>")
-    ok(fila.voltas >= 2 and fila.is_empty(), f"o início e o fim deram {fila.voltas} voltas no array; nenhuma posição se perdeu")
+    ok(fila.voltas >= 2 and fila.is_empty(),
+       f"o início e o fim deram {fila.voltas} voltas no array; nenhuma posição se perdeu")
     print("a operação recusada levanta a exceção específica e não muda o estado (len e array iguais à linha anterior)")
 
 
@@ -84,7 +88,8 @@ def degenerada(folhas):
 
 
 def tarefa_3():
-    titulo(f"Exercício 5 · Tarefa 3: pós-ordem recursiva × iterativa com Stack (limite de recursão: {sys.getrecursionlimit()})")
+    titulo("Exercício 5 · Tarefa 3: pós-ordem recursiva × iterativa com Stack (limite de recursão: "
+           f"{sys.getrecursionlimit()})")
     linhas, iguais = [], True
     for forma, gerar in (("equilibrada", equilibrada), ("degenerada", degenerada)):
         for folhas in (8, 500, 5_000, 50_000):
@@ -101,10 +106,12 @@ def tarefa_3():
                            milhar(m_it.profundidade)])
     tabela(["árvore", "nós", "altura", "recursiva", "chamadas", "pilha de chamadas", "iterativa", "pico da Stack"],
            linhas, "<>>>>>>>")
-    ok(iguais, "as duas avaliações dão o mesmo valor sempre que a recursiva termina; a iterativa termina em todos os casos")
+    ok(iguais, "as duas avaliações dão o mesmo valor sempre que a recursiva termina; a iterativa termina em todos "
+               "os casos")
     print("tempo O(n) nas duas: cada nó é visitado uma vez · memória O(altura): quadros de chamada na recursiva, "
           "itens da Stack na iterativa")
-    print("a árvore degenerada tem altura n − 1: a recursiva estoura o limite do Python; a iterativa só depende da memória")
+    print("a árvore degenerada tem altura n − 1: a recursiva estoura o limite do Python; a iterativa só depende da "
+          "memória")
 
 
 if __name__ == "__main__":

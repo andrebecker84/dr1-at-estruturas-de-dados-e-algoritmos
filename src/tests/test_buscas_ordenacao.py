@@ -7,10 +7,10 @@ import sys
 import unittest
 from math import floor, log2
 
-from algoritmos.busca import (PreCondicaoViolada, binary_search, linear_search, linear_search_linked, verificar_amostral,
-                              verificar_completa)
-from algoritmos.ordenacao import (bubble_sort, insertion_sort, ordenar_por_bst, particionar_lista, quickselect, quicksort,
-                                  quicksort_lista, selection_sort)
+from algoritmos.busca import (PreCondicaoViolada, binary_search, linear_search, linear_search_linked,
+                              verificar_amostral, verificar_completa)
+from algoritmos.ordenacao import (bubble_sort, insertion_sort, ordenar_por_bst, particionar_lista, quickselect,
+                                  quicksort, quicksort_lista, selection_sort)
 from algoritmos.selecao import (deduplicate_fast, deduplicate_slow, k_smallest, k_smallest_bst, k_smallest_select,
                                  k_smallest_sort)
 from dados import Cenario, vetor

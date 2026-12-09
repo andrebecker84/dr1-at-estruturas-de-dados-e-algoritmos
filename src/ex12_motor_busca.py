@@ -24,12 +24,14 @@ def tarefa_1():
     titulo(f"Exercício 12 · Tarefa 1: índice invertido sobre {len(DOCUMENTOS)} documentos definidos em dados.py")
     tabela(["doc", "texto"], [[doc_id, texto] for doc_id, texto in enumerate(DOCUMENTOS)], "><")
     tokens = tokenizar(DOCUMENTOS[3])
-    print("tokenizar(doc 3): minúsculas, sem acento, sem pontuação e sem stopwords, com a posição original de cada termo")
+    print("tokenizar(doc 3): minúsculas, sem acento, sem pontuação e sem stopwords, com a posição original de cada "
+          "termo")
     print("  " + " ".join(f"{termo}@{posicao}" for posicao, termo in tokens))
     m = motor()
     indice = m.indice
-    print(f"índice: {len(indice)} termos · {m.tokens_indexados} tokens · HashTableChained com {indice.capacidade} buckets, "
-          f"carga {decimal(indice.fator_de_carga, 2)}, {indice.rehashes} rehashes, maior bucket {max(indice.comprimentos())}")
+    print(f"índice: {len(indice)} termos · {m.tokens_indexados} tokens · HashTableChained com {indice.capacidade} "
+          f"buckets, carga {decimal(indice.fator_de_carga, 2)}, {indice.rehashes} rehashes, maior bucket "
+          f"{max(indice.comprimentos())}")
     print()
     titulo("termo → SinglyLinkedList de ocorrências (doc_id, posições), em ordem de doc_id")
     linhas = [[termo, len(m.ocorrencias(termo)), str(m.ocorrencias(termo))] for termo in
@@ -87,8 +89,8 @@ def tarefa_2():
     linhas = [[nivel, quantos, porcentagem(ocupacao, 0), cortar(" ".join(termos), 96)]
               for nivel, quantos, ocupacao, termos in d.niveis]
     tabela(["nível", "termos", "ocupação (÷ 2ⁿ)", "termos do nível, da esquerda para a direita"], linhas, ">>><")
-    print(f"os níveis 0 a {sum(ocupacao == 1 for _, _, ocupacao, _ in d.niveis) - 1} estão cheios; depois a ocupação cai "
-          f"e a árvore se alonga")
+    print(f"os níveis 0 a {sum(ocupacao == 1 for _, _, ocupacao, _ in d.niveis) - 1} estão cheios; depois a "
+          "ocupação cai e a árvore se alonga")
     print(f"inserida na ordem de aparição dos termos, sem rebalanceamento, ela fica {d.altura - d.minima} níveis acima "
           "da mínima: a busca custa até h + 1 comparações")
 
@@ -98,7 +100,8 @@ def mostrar_ranking(m, consulta):
     linhas = []
     for posicao, (doc_id, score) in enumerate(resultado.ranking, 1):
         detalhes = []
-        for termo in dict.fromkeys(t for t in para_posfixa(tokens_da_consulta(consulta)) if t not in ("AND", "OR", "NOT")):
+        termos_da_consulta = [t for t in para_posfixa(tokens_da_consulta(consulta)) if t not in ("AND", "OR", "NOT")]
+        for termo in dict.fromkeys(termos_da_consulta):
             ocorrencia = next((o for o in m.ocorrencias(termo) if o.doc_id == doc_id), None)
             if ocorrencia:
                 detalhes.append(f"{termo}: tf {len(ocorrencia.posicoes)}, 1ª pos. {ocorrencia.posicoes[0]}")
@@ -142,7 +145,8 @@ def tarefa_3():
         if not resultado.sugestoes:
             linhas.append([repr(consulta), cor("2", "nenhum"), cor("2", "todos os termos existem"), "", "", "",
                            f"{[doc for doc, _ in resultado.ranking]}"])
-    tabela(["consulta", "ausente", "você quis dizer", "chamadas sem memo", "com memo", "= Levenshtein", "refazendo a busca"],
+    tabela(["consulta", "ausente", "você quis dizer", "chamadas sem memo", "com memo", "= Levenshtein",
+            "refazendo a busca"],
            linhas, "<<<>>><")
     a, b = "ordenacao", "ordenada"
     pura, memo = Metricas(), Metricas()
@@ -153,8 +157,8 @@ def tarefa_3():
     print()
     titulo("custo assintótico (T tokens, V termos, h altura da BST, N documentos, q termos na consulta, r resultados)")
     tabela(["etapa", "custo", "de onde vem"], [
-        ["indexação", "O(T) esperado + O(V · h)", "1 put/get na hashtable e 1 insert_last O(1) por token; 1 insert na BST "
-                                                   "por termo novo"],
+        ["indexação", "O(T) esperado + O(V · h)",
+         "1 put/get na hashtable e 1 insert_last O(1) por token; 1 insert na BST por termo novo"],
         ["listagem e busca de termo", "O(V) · O(h)", "in-order com Stack · descida na BST (h ≥ log₂ V)"],
         ["parsing da consulta", "O(t)", "shunting-yard: cada token entra e sai da Stack uma vez"],
         ["AND / OR", "O(|a| + |b|)", "intercalação de listas crescentes; AND adaptativo: O(|a| · log |b|)"],
@@ -181,8 +185,8 @@ def tarefa_4():
                        milhar(resposta[(False, "chamadas")]), milhar(resposta[(True, "chamadas")]),
                        porcentagem(1 - resposta[(True, "chamadas")] / resposta[(False, "chamadas")]),
                        decimal(resposta[(False, "ms")], 2), decimal(resposta[(True, "ms")], 2)])
-    titulo(f"Exercício 12 · Tarefa 3 (cont.): otimização 1, poda por comprimento na sugestão (|len(a) − len(b)| ≤ distância), vocabulário de "
-           f"{len(m.indice)} termos")
+    titulo("Exercício 12 · Tarefa 3 (cont.): otimização 1, poda por comprimento na sugestão (|len(a) − len(b)| ≤ "
+           f"distância), vocabulário de {len(m.indice)} termos")
     tabela(["termo", "sugestão (termo, distância)", "mesma resposta", "chamadas sem poda", "com poda", "economia",
             "ms sem", "ms com"], linhas, "<<>>>>>>")
     print("a distância de edição nunca é menor que a diferença de comprimento: termos fora da faixa não podem vencer e "
@@ -191,8 +195,8 @@ def tarefa_4():
     print()
     docs = 8_000
     grande = MotorDeBusca(corpus_sintetico(docs, 40))
-    titulo(f"otimização 2: AND adaptativo (busca binária na lista maior quando |a|·log₂|b| < |a| + |b|), {milhar(docs)} "
-           "docs com termos Zipf")
+    titulo("otimização 2: AND adaptativo (busca binária na lista maior quando |a|·log₂|b| < |a| + |b|), "
+           f"{milhar(docs)} docs com termos Zipf")
     linhas = []
     for consulta in ("t0 AND t1500", "t1999 AND t0", "t0 AND t1 AND t1999", "t3 AND t40", "t0 AND t1"):
         partes = [grande.doc_ids(t) for t in consulta.split(" AND ")]
@@ -202,12 +206,12 @@ def tarefa_4():
             resultados[adaptativa] = grande.consultar(consulta)
         mesmo = resultados[True][0] == resultados[False][0]
         sem, com = resultados[False][2].comparacoes, resultados[True][2].comparacoes
-        linhas.append([consulta, " · ".join(milhar(len(p)) for p in partes), milhar(len(resultados[True][0])), milhar(sem),
-                       milhar(com), decimal(sem / com, 1) + "×", sim(mesmo)])
+        linhas.append([consulta, " · ".join(milhar(len(p)) for p in partes), milhar(len(resultados[True][0])),
+                       milhar(sem), milhar(com), decimal(sem / com, 1) + "×", sim(mesmo)])
     tabela(["consulta", "df de cada termo", "resultado", "comparações intercalando", "adaptativo", "ganho",
             "mesma resposta"], linhas, "<>>>>>>")
-    print("termo frequente com termo raro: O(|a| · log |b|) em vez de O(|a| + |b|) · dois frequentes: o critério mantém a "
-          "intercalação")
+    print("termo frequente com termo raro: O(|a| · log |b|) em vez de O(|a| + |b|) · dois frequentes: o critério "
+          "mantém a intercalação")
     print("próximo passo natural: em cadeias de AND, intersectar primeiro os termos de menor df (t0 AND t1 AND t1999 "
           "faria 2 buscas pequenas)")
     print()

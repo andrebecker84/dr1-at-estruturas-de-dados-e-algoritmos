@@ -19,7 +19,8 @@ def simular_exemplo():
 
 def tarefa_1():
     titulo(f"Exercício 6 · Tarefa 1: eventos {EVENTOS_EXEMPLO!r}, quatro filas de capacidade {CAPACIDADE_EXEMPLO}")
-    print("minúscula = chegada · maiúscula = saída · não alfabético = snapshot · t = posição do evento (timestamp lógico)")
+    print("minúscula = chegada · maiúscula = saída · não alfabético = snapshot · "
+          "t = posição do evento (timestamp lógico)")
     simulador = simular_exemplo()
     linhas = [[registro.t, repr(registro.evento), tipo(registro), registro.texto]
               for registro in simulador.log]
@@ -54,8 +55,8 @@ def tarefa_3():
     titulo("Exercício 6 · Tarefa 3: índice dos atendidos numa BST com chave = identificador ('B2' < 'B10')")
     linhas = []
     for atendimento in simulador.listar_atendidos():
-        linhas.append([atendimento.id, atendimento.fila, f"{atendimento.ordem}º", atendimento.chegada, atendimento.saida,
-                       atendimento.espera])
+        linhas.append([atendimento.id, atendimento.fila, f"{atendimento.ordem}º", atendimento.chegada,
+                       atendimento.saida, atendimento.espera])
     tabela(["id (in-order)", "fila", "ordem de atendimento", "t chegada", "t saída", "espera"], linhas, "<<>>>>")
     for identificador in ("B2", "D3", "A9"):
         antes = simulador.indice.metricas.comparacoes
@@ -80,8 +81,10 @@ def tarefa_3():
                            decimal(log2(max(2, simulador.atendidos))), decimal(insercao, 1), decimal(busca, 1)])
     tabela(["padrão", "eventos", "atendidos", "overflow", "underflow", "altura BST", "log₂ n", "comp/inserção",
             "comp/busca"], linhas, "<>>>>>>>>")
-    print("chegada e saída na fila: O(1) · snapshot: O(clientes nas filas) · inserção e busca na BST: O(h) · listagem: O(n)")
-    print("os ids de uma fila chegam em ordem crescente (A1, A2, ...): a BST cresce como 4 espinhas e h fica em ≈ n/4, O(n)")
+    print("chegada e saída na fila: O(1) · snapshot: O(clientes nas filas) · inserção e busca na BST: O(h) · "
+          "listagem: O(n)")
+    print("os ids de uma fila chegam em ordem crescente (A1, A2, ...): "
+          "a BST cresce como 4 espinhas e h fica em ≈ n/4, O(n)")
     print("uma árvore balanceada (AVL) levaria h a O(log n); se a ordem não importasse, a HashTableChained daria O(1)")
 
 

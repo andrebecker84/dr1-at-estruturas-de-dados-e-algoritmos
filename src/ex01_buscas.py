@@ -4,8 +4,8 @@ import sys
 import time
 from math import floor, log2
 
-from algoritmos.busca import (PreCondicaoViolada, binary_search, linear_search, linear_search_linked, posicoes_da_amostra,
-                              verificar_amostral, verificar_completa)
+from algoritmos.busca import (PreCondicaoViolada, binary_search, linear_search, linear_search_linked,
+                              posicoes_da_amostra, verificar_amostral, verificar_completa)
 from apresentacao.terminal import decimal, milhar, ok, porcentagem, tabela, titulo, executar_partes
 from dados import CENARIOS_DE_BUSCA, SEMENTE, Cenario, vetor
 from estruturas.lista_encadeada import SinglyLinkedList
@@ -53,7 +53,8 @@ def tarefa_1():
                            decimal(log2(n))])
     tabela(["n", "cenário", "linear melhor", "linear médio", "linear pior", "binária média", "binária pior",
             "log₂ n"], linhas, "><>>>>>>")
-    print("linear: o custo depende da posição do alvo, não da ordem do vetor; as mesmas posições dão as mesmas contagens")
+    print("linear: o custo depende da posição do alvo, não da ordem do vetor; as mesmas posições dão as mesmas "
+          "contagens")
     arr = vetor(1_000_000, Cenario.ALEATORIO)
     ordenado = sorted(arr)
     print("reverso e aleatório: a binária recusa o vetor (Tarefa 2)")
@@ -61,7 +62,8 @@ def tarefa_1():
           f"{decimal(custo_binaria(ordenado, alvos_presentes(arr))[0])} comparações em média (n = 10⁶)")
     ok(corretas and binary_search(ordenado, ordenado[123_456], None)[0] == 123_456 and linear_search(arr, 1)[0] == -1,
        "posições corretas para alvos presentes e -1 para ausentes, nas duas buscas")
-    ok(all(linha[4] == linha[0] for linha in linhas), "linear no pior caso: exatamente n comparações, em qualquer cenário")
+    ok(all(linha[4] == linha[0] for linha in linhas),
+       "linear no pior caso: exatamente n comparações, em qualquer cenário")
     ok(limites, "binária: no máximo 2·⌊log₂ n⌋ + 2 comparações (igualdade e menor contam separadas)")
 
 
@@ -135,7 +137,8 @@ def cronometrar(funcao, *args, repeticoes):
 
 
 def tarefa_3():
-    titulo("Exercício 1 · Tarefa 3: a mesma busca linear em array e em SinglyLinkedList (vetor aleatório, alvo ausente)")
+    titulo("Exercício 1 · Tarefa 3: a mesma busca linear em array e em SinglyLinkedList "
+           "(vetor aleatório, alvo ausente)")
     linhas, iguais = [], True
     for n in ESCALAS:
         arr = vetor(n, Cenario.ALEATORIO)
@@ -158,13 +161,15 @@ def tarefa_3():
         lista = SinglyLinkedList(range(0, 2 * n, 2))
         lista.metricas.zerar()
         binaria_por_indice(lista, 1)
-        linhas.append([milhar(n), milhar(2 * floor(log2(n)) + 2), milhar(lista.metricas.saltos), decimal(lista.metricas.saltos / n, 2)])
+        linhas.append([milhar(n), milhar(2 * floor(log2(n)) + 2), milhar(lista.metricas.saltos),
+                       decimal(lista.metricas.saltos / n, 2)])
     tabela(["n", "comparações (como no array)", "saltos para chegar aos meios", "saltos ÷ n"], linhas, ">>>>")
     ok(iguais, "mesmos dados, mesmas posições e mesmas comparações no array e na lista")
     arr = vetor(1_000, Cenario.ALEATORIO)
     print(f"memória por elemento: array {decimal((sys.getsizeof(arr) - sys.getsizeof([])) / len(arr))} bytes (uma "
           f"referência) · lista {sys.getsizeof(SinglyLinkedList(arr).head)} bytes (um objeto nó com value e next)")
-    print("a diferença está no acesso: o array calcula o endereço de arr[i]; a lista só chega ao nó i seguindo i ponteiros")
+    print("a diferença está no acesso: o array calcula o endereço de arr[i]; a lista só chega ao nó i seguindo i "
+          "ponteiros")
 
 
 if __name__ == "__main__":

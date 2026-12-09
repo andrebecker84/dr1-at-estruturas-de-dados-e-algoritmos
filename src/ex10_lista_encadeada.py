@@ -21,7 +21,8 @@ def demonstrar(lista, chamadas, coluna_invariantes=True):
     for chamada in chamadas:
         resultado = executar(lista, "lista." + chamada)
         sempre = sempre and lista.verificar()
-        linhas.append([chamada, resultado, str(lista), len(lista)] + ([sim(lista.verificar())] if coluna_invariantes else []))
+        linhas.append([chamada, resultado, str(lista), len(lista)]
+                      + ([sim(lista.verificar())] if coluna_invariantes else []))
     cabecalho = ["operação", "devolve", "lista depois", "len"] + (["invariantes"] if coluna_invariantes else [])
     tabela(cabecalho, linhas, "<<<>>")
     return sempre
@@ -30,28 +31,32 @@ def demonstrar(lista, chamadas, coluna_invariantes=True):
 def tarefa_1():
     titulo("Exercício 10 · Tarefa 1: insert_first, insert_last, search, delete, __len__ e __str__")
     lista = SinglyLinkedList()
-    print(f"lista vazia: str = {lista} · len = {len(lista)} · search(1) = {lista.search(1)} · delete(1) = {lista.delete(1)}")
+    print(f"lista vazia: str = {lista} · len = {len(lista)} · search(1) = {lista.search(1)} · delete(1) = "
+          f"{lista.delete(1)}")
     demonstrar(lista, ["insert_first(3)", "insert_first(1)", "insert_last(5)", "insert_last(7)", "insert_last(5)",
                        "search(5)", "search(4)", "delete(1)", "delete(5)", "delete(7)", "insert_last(9)", "delete(4)",
                        "delete(3)", "delete(5)", "delete(9)", "insert_last(2)"])
-    print("search devolve o índice da primeira ocorrência ou -1 · delete remove só a primeira ocorrência e devolve True/False")
-    print("remover a cauda (delete(7)) ou esvaziar a lista (delete(9)) atualiza o ponteiro de cauda: o insert_last seguinte "
-          "continua certo")
+    print("search devolve o índice da primeira ocorrência ou -1 · delete remove só a primeira ocorrência e devolve "
+          "True/False")
+    print("remover a cauda (delete(7)) ou esvaziar a lista (delete(9)) atualiza o ponteiro de cauda: o insert_last "
+          "seguinte continua certo")
 
 
 def tarefa_2():
     titulo("Exercício 10 · Tarefa 2: insert_at(index, value) e delete_at(index) com validação")
     lista = SinglyLinkedList([10, 20, 30])
     print(f"início: {lista}")
-    sempre = demonstrar(lista, ["insert_at(0, 5)", "insert_at(2, 15)", "insert_at(5, 40)", "insert_at(7, 99)", "insert_at(-1, 99)",
-                       "insert_at('2', 99)", "insert_at(True, 99)", "delete_at(5)", "delete_at(6)", "delete_at(0)",
-                       "delete_at(1)", "insert_last(50)", "get(3)", "get(4)"], coluna_invariantes=False)
-    ok(sempre, "depois de cada operação, inclusive as recusadas, os nós alcançáveis batem com len e a cauda é o último nó")
+    sempre = demonstrar(lista, ["insert_at(0, 5)", "insert_at(2, 15)", "insert_at(5, 40)", "insert_at(7, 99)",
+                                "insert_at(-1, 99)", "insert_at('2', 99)", "insert_at(True, 99)", "delete_at(5)",
+                                "delete_at(6)", "delete_at(0)", "delete_at(1)", "insert_last(50)", "get(3)", "get(4)"],
+                        coluna_invariantes=False)
+    ok(sempre, "depois de cada operação, inclusive as recusadas, os nós alcançáveis batem com len e a cauda é o "
+               "último nó")
     vazia = SinglyLinkedList()
     print(f"lista vazia: delete_at(0) → {executar(vazia, 'lista.delete_at(0)')} · insert_at(0, 1) → "
           f"{executar(vazia, 'lista.insert_at(0, 1)')} → {vazia}")
-    print("insert_at aceita 0..len (len = no fim) e delete_at aceita 0..len−1; negativo, não inteiro e bool são recusados "
-          "antes de andar")
+    print("insert_at aceita 0..len (len = no fim) e delete_at aceita 0..len−1; negativo, não inteiro e bool são "
+          "recusados antes de andar")
 
 
 def lista_de(n, metricas=None):
@@ -86,8 +91,8 @@ def tarefa_3():
             linhas.append([milhar(n), rotulo, posicao, milhar(comparacoes), decimal(microssegundos),
                            decimal(1000 * microssegundos / comparacoes, 0)])
     tabela(["n", "alvo", "search devolve", "comparações", "µs por busca", "ns por comparação"], linhas, ">>>>>>")
-    print("comparações = posição + 1 (ou n, se ausente): o tempo cresce 10× quando n cresce 10× e o custo por comparação "
-          "fica estável: O(n)")
+    print("comparações = posição + 1 (ou n, se ausente): o tempo cresce 10× quando n cresce 10× e o custo por "
+          "comparação fica estável: O(n)")
     print()
     titulo("decisão de projeto: ponteiro de cauda, medido em n chamadas de insert_last")
     linhas, anterior = [], None
@@ -107,10 +112,10 @@ def tarefa_3():
     tabela(["n", "saltos com cauda", "ms com cauda", "saltos sem cauda", "(n−1)(n−2)/2", "ms sem cauda",
             "tempo ÷ anterior", "invariantes"], linhas, ">>>>>>>>")
     print("sem cauda, a k-ésima inserção anda k − 1 nós: construir a lista custa O(n²); dobrar n quadruplica o tempo")
-    print("com cauda, cada insert_last é O(1) e a construção é O(n), ao preço de um ponteiro a mais e de mantê-lo certo "
-          "em delete, delete_at e concatenar")
-    print("mantive a cauda: insert_last é a operação mais usada no projeto (montar listas, fila de ocorrências do índice, "
-          "partição do Exercício 9)")
+    print("com cauda, cada insert_last é O(1) e a construção é O(n), ao preço de um ponteiro a mais e de mantê-lo "
+          "certo em delete, delete_at e concatenar")
+    print("mantive a cauda: insert_last é a operação mais usada no projeto (montar listas, fila de ocorrências do "
+          "índice, partição do Exercício 9)")
     ok(all(linha[1] == 0 for linha in linhas), "com cauda, nenhum salto em nenhuma inserção no fim")
 
 

@@ -28,12 +28,15 @@ def tarefa_1():
     titulo(f"Pior caso conferido com as fórmulas: vetor reverso, n = {n}")
     formulas = {"bubble": "3·n(n−1)/2", "selection": "3·⌊n/2⌋", "insertion": "n(n−1)/2 + 2(n−1)"}
     tabela(["algoritmo", "comparações", "fórmula", "cópias", "fórmula"],
-           [[nome, milhar(m.comparacoes), "n(n−1)/2", milhar(m.copias), formulas[nome]] for nome, m in resultados.items()],
+           [[nome, milhar(m.comparacoes), "n(n−1)/2", milhar(m.copias), formulas[nome]]
+            for nome, m in resultados.items()],
            "<><><")
     ok(resultados["bubble"].comparacoes == quadratico and resultados["bubble"].copias == 3 * quadratico,
        "bubble: n(n−1)/2 comparações e uma troca por comparação")
-    ok(resultados["selection"].copias == 3 * (n // 2), "selection: só ⌊n/2⌋ trocas, porque cada uma põe dois valores no lugar")
-    ok(resultados["insertion"].copias == quadratico + 2 * (n - 1), "insertion: n(n−1)/2 deslocamentos mais temp e gravação")
+    ok(resultados["selection"].copias == 3 * (n // 2),
+       "selection: só ⌊n/2⌋ trocas, porque cada uma põe dois valores no lugar")
+    ok(resultados["insertion"].copias == quadratico + 2 * (n - 1),
+       "insertion: n(n−1)/2 deslocamentos mais temp e gravação")
 
 
 def tarefa_2():
@@ -65,9 +68,10 @@ def tarefa_2():
     tartaruga = vetor(n, Cenario.ORDENADO)
     tartaruga.append(tartaruga.pop(0) - 1)  # o menor valor no fim: ainda quase ordenado, só 1 elemento fora do lugar
     custo = {nome: algoritmo(tartaruga)[1].comparacoes for nome, algoritmo in ALGORITMOS}
-    print(f"quase ordenado com o menor no fim: bubble {milhar(custo['bubble'])}, selection {milhar(custo['selection'])}, "
-          f"insertion {milhar(custo['insertion'])} comparações")
-    ok(corretas, f"as {len(Cenario) * len(TAMANHOS) * len(ALGORITMOS)} ordenações conferem com a entrada e estão em ordem")
+    print(f"quase ordenado com o menor no fim: bubble {milhar(custo['bubble'])}, selection "
+          f"{milhar(custo['selection'])}, insertion {milhar(custo['insertion'])} comparações")
+    ok(corretas, f"as {len(Cenario) * len(TAMANHOS) * len(ALGORITMOS)} ordenações conferem com a entrada e estão "
+                 "em ordem")
     print("insertion custa n − 1 + inversões, qualquer que seja a posição da desordem")
     print("o bubble precisa de uma passada por casa que um elemento recua, e o menor no fim recua n − 1 casas")
 
@@ -82,7 +86,8 @@ def operacoes_bst():
     passos = [("search(60)", "search", 60, "achou na descida 50 → 70 → 60"), ("search(65)", "search", 65, "ausente"),
               ("delete(20)", "delete", 20, "folha: só sai"), ("delete(30)", "delete", 30, "repetida: count 2 → 1"),
               ("delete(30)", "delete", 30, "um filho (40) sobe para o lugar"),
-              ("delete(50)", "delete", 50, "dois filhos: recebe o sucessor 60"), ("delete(99)", "delete", 99, "ausente")]
+              ("delete(50)", "delete", 50, "dois filhos: recebe o sucessor 60"),
+              ("delete(99)", "delete", 99, "ausente")]
     linhas = []
     for rotulo, operacao, chave, caso in passos:
         arvore.metricas.zerar()
@@ -92,7 +97,8 @@ def operacoes_bst():
                        arvore.height(), "sim" if arvore.verificar() else "não"])
     tabela(["operação", "devolve", "comparações", "caso", "in-order depois", "raiz", "altura", "invariante"], linhas,
            "<<><<>>>")
-    print("invariante conferida a cada passo: esquerda < nó < direita em toda a árvore, e contagem de nós e ocorrências")
+    print("invariante conferida a cada passo: esquerda < nó < direita em toda a árvore, e contagem de nós e "
+          "ocorrências")
     print()
 
 

@@ -58,7 +58,8 @@ def limpar_tela():
 
 def cabecalho():
     sistema = "Windows" if NO_WINDOWS else "Linux"
-    linhas = ["DR1-AT · Velocidade e Qualidade com Estruturas de Dados e Algoritmos", "André Luis Becker · Prof. Ian Monteiro Nunes · Infnet",
+    linhas = ["DR1-AT · Velocidade e Qualidade com Estruturas de Dados e Algoritmos",
+              "André Luis Becker · Prof. Ian Monteiro Nunes · Infnet",
               f"Python {platform.python_version()} · {sistema}"]
     largura = max(len(linha) for linha in linhas) + 4
     print(cor("36", "╭" + "─" * largura + "╮"))

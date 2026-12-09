@@ -23,10 +23,11 @@ def tarefa_1():
     for chave, valor in FRUTAS:
         frutas.put(chave, valor)
     mostrar_buckets(frutas)
-    print(f"len = {len(frutas)} · get('kiwi') = {frutas.get('kiwi')} · fator de carga α = {decimal(frutas.fator_de_carga, 2)}")
+    print(f"len = {len(frutas)} · get('kiwi') = {frutas.get('kiwi')} · fator de carga α = "
+          f"{decimal(frutas.fator_de_carga, 2)}")
     nova = frutas.put("kiwi", 20)
-    print(f"put('kiwi', 20) → chave nova? {nova} · get('kiwi') = {frutas.get('kiwi')} · len = {len(frutas)} (atualizou, "
-          "sem duplicar)")
+    print(f"put('kiwi', 20) → chave nova? {nova} · get('kiwi') = {frutas.get('kiwi')} · len = {len(frutas)} "
+          "(atualizou, sem duplicar)")
     removido = frutas.delete("pera")
     print(f"delete('pera') → {removido} · len = {len(frutas)} · 'pera' in tabela: {'pera' in frutas} · "
           f"get('pera', 0) = {frutas.get('pera', 0)}")
@@ -57,7 +58,8 @@ def tarefa_2():
     tabela(["rehash", "na inserção nº", "capacidade", "α antes", "α depois", "pares movidos", "todas acessíveis"],
            linhas, ">>>>>>>")
     n = len(tabela_hash)
-    ok(todas, f"depois de cada um dos {rehashes} rehashes, as chaves já inseridas continuam acessíveis com o valor certo")
+    ok(todas, f"depois de cada um dos {rehashes} rehashes, as chaves já inseridas continuam acessíveis com o valor "
+              "certo")
     print(f"{milhar(tabela_hash.pares_movidos)} pares movidos para {milhar(n)} inserções: "
           f"{decimal(tabela_hash.pares_movidos / n, 2)} por inserção, menos que 2 (dobrar a capacidade deixa o "
           "rehash O(1) amortizado)")
@@ -99,8 +101,10 @@ def tarefa_3():
         tabela_hash, sucesso, fracasso = custo_de_busca(limiar)
         alfa = tabela_hash.fator_de_carga
         linhas.append([decimal(limiar, 2), milhar(tabela_hash.capacidade), decimal(alfa, 2), decimal(sucesso, 2),
-                       decimal(1 + alfa / 2, 2), decimal(fracasso, 2), decimal(alfa, 2), max(tabela_hash.comprimentos())])
-    tabela(["limiar", "capacidade", "α final", "comp. achou", "teoria 1 + α/2", "comp. não achou", "teoria α", "maior bucket"],
+                       decimal(1 + alfa / 2, 2), decimal(fracasso, 2), decimal(alfa, 2),
+                       max(tabela_hash.comprimentos())])
+    tabela(["limiar", "capacidade", "α final", "comp. achou", "teoria 1 + α/2", "comp. não achou", "teoria α",
+            "maior bucket"],
            linhas, ">>>>>>>>")
     print("o custo acompanha α, não n: com o limiar fixo, a tabela cresce junto com os dados e a busca fica O(1 + α)")
     print()

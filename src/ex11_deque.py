@@ -36,8 +36,8 @@ def tarefa_1():
                        "delete_first()", "delete_last()", "insert_last(7)"])
     lista = DoublyLinkedList(range(1, 6))
     print(f"ida pelos next: {list(lista)} · volta pelos prev: {list(reversed(lista))}")
-    print("sentinelas: cabeça ⇄ [nós reais] ⇄ cauda; todo nó real tem prev e next preenchidos, então inserir e remover nas "
-          "pontas não tem caso especial")
+    print("sentinelas: cabeça ⇄ [nós reais] ⇄ cauda; todo nó real tem prev e next preenchidos, então inserir e "
+          "remover nas pontas não tem caso especial")
     print("inserção escreve 4 ponteiros, remoção escreve 2 (e zera os do nó removido): O(1) com qualquer tamanho")
 
 
@@ -58,7 +58,8 @@ def tarefa_2():
                             "remove_left()", "remove_right()", "insert_left('z')"])
     print("deque vazio: remove_* e peek_* levantam EstruturaVaziaError (subclasse de IndexError) com o nome do método; "
           "não devolvo None")
-    print("porque None poderia ser um valor guardado · os nós removidos têm prev e next zerados, e o coletor de lixo os libera")
+    print("porque None poderia ser um valor guardado · os nós removidos têm prev e next zerados, e o coletor de "
+          "lixo os libera")
     print()
     titulo("uso das duas pontas: palíndromo removendo um caractere de cada lado (sem acentos, pontuação e espaços)")
     frases = ("arara", "Socorram-me, subi no ônibus em Marrocos", "deque", "a", "")
@@ -121,8 +122,8 @@ def tarefa_3():
             final = iguais and list(meu) == list(oraculo) and list(reversed(meu._lista)) == list(reversed(oraculo))
             invariantes = sempre_valeu and meu.verificar() and len(meu) == len(oraculo)
             tudo_certo = tudo_certo and final and invariantes
-            linhas.append([nome, milhar(n), milhar(maior), milhar(esvaziou), milhar(vazias), sim(final), sim(invariantes),
-                           decimal(meu.metricas.ligacoes / n, 2)])
+            linhas.append([nome, milhar(n), milhar(maior), milhar(esvaziou), milhar(vazias), sim(final),
+                           sim(invariantes), decimal(meu.metricas.ligacoes / n, 2)])
     tabela(["sequência", "operações", "maior tamanho", "esvaziou", "ops. em vazio (erro)", "= collections.deque",
             "invariantes", "ponteiros/op."], linhas, "<>>>>>>>")
     print("invariantes conferidas a cada 1.000 operações e no fim de cada sequência · em vazio, o esperado é "
