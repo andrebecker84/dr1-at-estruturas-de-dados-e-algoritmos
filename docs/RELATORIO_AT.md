@@ -1,17 +1,15 @@
-<div align="center">
+<!-- so-github -->
+<p align="center">
+<img src="assets/relatorio.svg" width="100%" alt="Relatório do DR1-AT: o trecho principal do código, as telas do terminal, uma por Tarefa, e a análise dos números">
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1E3A8A,100:2A78D6&height=170&section=header&text=Relat%C3%B3rio%20do%20DR1-AT&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Velocidade%20e%20Qualidade%20com%20Estruturas%20de%20Dados%20e%20Algoritmos&descAlignY=60&descSize=17" width="100%" />
-
-# 📑 Estruturas de Dados e Algoritmos em Python: o Assessment
-
-**Evidências dos 12 exercícios: o trecho principal do código, as telas do terminal, uma por Tarefa, e a análise dos números**
-
-[![Notebook](https://img.shields.io/badge/Notebook-an%C3%A1lise%20completa-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://nbviewer.org/github/andrebecker84/dr1-at-estruturas-de-dados-e-algoritmos/blob/main/andre_becker_DR1_AT.ipynb)
-[![Enunciado](https://img.shields.io/badge/Enunciado-na%20%C3%ADntegra-1E3A8A?style=flat-square)](context/enunciado-DR1-AT.md)
-[![Rubrica](https://img.shields.io/badge/Rubrica-crit%C3%A9rios-1E3A8A?style=flat-square)](context/rubrica-DR1-AT.md)
-[![README](https://img.shields.io/badge/README-vis%C3%A3o%20geral-52514E?style=flat-square)](../README.md)
-
-</div>
+<p align="center">
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/"><img src="assets/link-pagina.svg" width="49%" alt="Página online: notebook no GitHub Pages"></a>
+<a href="context/enunciado-DR1-AT.md"><img src="assets/link-enunciado.svg" width="49%" alt="Enunciado na íntegra"></a>
+<a href="context/rubrica-DR1-AT.md"><img src="assets/link-rubrica.svg" width="49%" alt="Rubrica: critérios e onde são atendidos"></a>
+<a href="../README.md"><img src="assets/link-readme.svg" width="49%" alt="README: visão geral do projeto"></a>
+</p>
+<!-- /so-github -->
 
 | | |
 |---|---|
@@ -32,7 +30,7 @@ A análise completa, com a teoria e os gráficos, está no notebook andre_becker
 <!-- so-github -->
 <a id="sumario"></a>
 
-## 📚 Sumário
+## Sumário
 
 | | Seção | | Seção |
 |:-:|---|:-:|---|
@@ -117,7 +115,7 @@ justificativas de cada exercício, e o código estão no repositório:
 ## Exercício 1: Busca linear e binária, pré-condição e lista encadeada
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-buscas-2A78D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28n%29%20%C2%B7%20O%28log%20n%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex01"><img src="assets/ex01.svg" width="60%" alt="Exercício 1: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/busca.py linear_search,verificar_amostral,binary_search -->
@@ -197,7 +195,7 @@ saltos, e ela deixa de ser logarítmica.
 ## Exercício 2: Ordenações quadráticas com instrumentação e BST
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-ordena%C3%A7%C3%A3o-6250D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28n%C2%B2%29%20%C2%B7%20O%28n%20%2B%20I%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex02"><img src="assets/ex02.svg" width="60%" alt="Exercício 2: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/ordenacao.py bubble_sort,selection_sort,insertion_sort_trecho -->
@@ -340,7 +338,7 @@ pior; Insertion O(n + I).
 ## Exercício 3: Otimização orientada a Big O
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-otimiza%C3%A7%C3%A3o-EB6834?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28n%C2%B2%29%20%E2%86%92%20O%28n%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex03"><img src="assets/ex03.svg" width="60%" alt="Exercício 3: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/selecao.py deduplicate_slow,deduplicate_fast,k_smallest,k_smallest_select,k_smallest_bst -->
@@ -430,7 +428,7 @@ qualquer k custa 2.000 nós só para chegar ao menor, O(n).
 ## Exercício 4: Hash table com colisões e encadeamento por lista
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-hash%20table-1BAF7A?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%281%20%2B%20%CE%B1%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex04"><img src="assets/ex04.svg" width="60%" alt="Exercício 4: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: estruturas/hashtable.py hash_chave,HashTableChained.indice,HashTableChained.put,HashTableChained.delete,HashTableChained._rehash -->
@@ -530,7 +528,7 @@ Fibonacci (multiplicar por ⌊2⁶⁴/φ⌋ e usar os bits altos) espalha as mes
 ## Exercício 5: Pilha, fila e árvore de expressão
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-pilha%20e%20fila-1BAF7A?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%281%29%20%C2%B7%20O%28n%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex05"><img src="assets/ex05.svg" width="60%" alt="Exercício 5: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: estruturas/pilha_fila.py Stack.push,Stack.pop,Queue.enqueue,Queue.dequeue,Queue.verificar -->
@@ -663,7 +661,7 @@ depende da memória disponível.
 ## Exercício 6: Simulador de checkout com filas, log e BST
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-simula%C3%A7%C3%A3o-1BAF7A?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%281%29%20%C2%B7%20O%28h%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex06"><img src="assets/ex06.svg" width="60%" alt="Exercício 6: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/simulador.py SimuladorCheckout.evento,SimuladorCheckout._chegada,SimuladorCheckout._saida -->
@@ -735,7 +733,7 @@ a hash table, O(1).
 ## Exercício 7: Árvore de diretórios em memória
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-recurs%C3%A3o-2A78D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28N%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex07"><img src="assets/ex07.svg" width="60%" alt="Exercício 7: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: estruturas/arvore_diretorios.py walk,DirectoryTree.insert,DirectoryTree.delete -->
@@ -864,7 +862,7 @@ compartilhar o prefixo entre ramos; para empilhar e montar caminhos, a list bast
 ## Exercício 8: Programação dinâmica com memo na hash table e árvore de subproblemas
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-programa%C3%A7%C3%A3o%20din%C3%A2mica-EB6834?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-%CE%98%28%CF%86%E2%81%BF%29%20%E2%86%92%20O%28n%C2%B7k%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex08"><img src="assets/ex08.svg" width="60%" alt="Exercício 8: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/dinamica.py min_coins,min_coins_memo -->
@@ -981,7 +979,7 @@ montar e O(1) esperado por busca, e compensa quando há muitas buscas.
 ## Exercício 9: QuickSort e QuickSelect com instrumentação e lista encadeada
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-ordena%C3%A7%C3%A3o%20e%20sele%C3%A7%C3%A3o-6250D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28n%20log%20n%29%20%C2%B7%20O%28n%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex09"><img src="assets/ex09.svg" width="60%" alt="Exercício 9: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: algoritmos/ordenacao.py _mediana_de_tres,particionar,_quicksort -->
@@ -1122,7 +1120,7 @@ a lista faz menos comparações que o array (45.561 contra 62.423).
 ## Exercício 10: Lista encadeada com operações completas
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-lista%20encadeada-2A78D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%281%29%20%C2%B7%20O%28n%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex10"><img src="assets/ex10.svg" width="60%" alt="Exercício 10: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: estruturas/lista_encadeada.py SinglyLinkedList.insert_first,SinglyLinkedList.insert_last,SinglyLinkedList.search,SinglyLinkedList.delete,SinglyLinkedList._desligar -->
@@ -1255,7 +1253,7 @@ a partição do Exercício 9. A cauda não ajuda a remover o último, que contin
 ## Exercício 11: Lista duplamente encadeada e Deque
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-lista%20dupla-2A78D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%281%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex11"><img src="assets/ex11.svg" width="60%" alt="Exercício 11: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 <!-- codigo: estruturas/lista_dupla.py DoublyLinkedList._inserir_entre,DoublyLinkedList._remover,DoublyLinkedList.verificar -->
@@ -1342,7 +1340,7 @@ ponteiros por operação e de 318 a 364 ns, sem crescer com N. **O(1)** em todas
 ## Exercício 12: Motor de indexação e consulta
 
 <!-- so-github -->
-<img src="https://img.shields.io/badge/tema-sistema%20integrado-6250D6?style=flat-square" /> <img src="https://img.shields.io/badge/Big%20O-O%28T%29%20%C2%B7%20O%28r%20log%20r%29-1E3A8A?style=flat-square" />
+<a href="https://andrebecker84.github.io/dr1-at-estruturas-de-dados-e-algoritmos/#ex12"><img src="assets/ex12.svg" width="60%" alt="Exercício 12: cartão com a competência, o resultado principal e o Big O"></a>
 <!-- /so-github -->
 
 O motor junta as estruturas do trabalho: `HashTableChained` (índice invertido, memo da distância de
