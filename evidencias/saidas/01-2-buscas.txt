@@ -1,0 +1,27 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex01_buscas.py 2
+Exercício 1 · Tarefa 2: verificar a pré-condição custa menos que ordenar
+────────────────────────────────────────────────────────────────────────
+        n  amostral O(log n)  completa O(n)  ordenar ≈ n·log₂ n  a própria busca (pior)
+─────────  ─────────────────  ─────────────  ──────────────────  ──────────────────────
+      100                 14             99                 664                      14
+    1.000                 20            999               9.966                      20
+   10.000                 28          9.999             132.877                      28
+  100.000                 34         99.999           1.660.964                      34
+1.000.000                 40        999.999          19.931.569                      40
+
+Falso positivo: 200 vetores fora de ordem de cada tipo, n = 10.000
+──────────────────────────────────────────────────────────────────
+vetor fora de ordem    detectados (amostral)  detectados (completa)  falso positivo (amostral)
+─────────────────────  ─────────────────────  ─────────────────────  ─────────────────────────
+aleatório                             100,0%                 100,0%                       0,0%
+reverso                               100,0%                 100,0%                       0,0%
+quase ordenado (5%)                    48,0%                 100,0%                      52,0%
+uma troca de vizinhos                   0,5%                 100,0%                      99,5%
+um elemento deslocado                   0,5%                 100,0%                      99,5%
+detectado: PreCondicaoViolada · binary_search: vetor fora de ordem (posição 7 = 18 > posição 8 = 16); ordene antes ou use linear_search
+falso positivo: em [2, 4, 6, 10, 8, 12, 14, 16, 18, 20] a troca 10/8 fica fora da amostra [0, 2, 4, 7, 9]
+a verificação passa e binary_search(…, 10) devolve -1, embora 10 esteja na posição 3
+[OK] nenhum falso negativo: um vetor ordenado nunca é recusado
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

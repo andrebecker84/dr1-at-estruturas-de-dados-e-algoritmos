@@ -1,0 +1,14 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex07_diretorios.py 3
+Exercício 7 · Tarefa 3: o caminho atual numa pilha encadeada × list do Python (árvore de 6 níveis, largura 3)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+path stack       mesmos caminhos do walk  push = pop  ponteiros/slots escritos  saltos  cópias   ms
+───────────────  ───────────────────────  ──────────  ────────────────────────  ──────  ──────  ───
+lista encadeada                      sim       3.278                     9.834  20.231  20.231  6,2
+list do Python                       sim       3.278                     6.556       0  20.231  3,9
+push e pop: O(1) nas duas · montar o caminho: O(d) nas duas, mas a encadeada segue d ponteiros do topo para a base e inverte
+memória por nível: nó encadeado 48 bytes contra 8 bytes de uma posição da list (que dobra de tamanho e às vezes copia tudo, O(1) amortizado)
+a encadeada nunca realoca e permite compartilhar o prefixo entre ramos; a list tem acesso direto e gasta menos memória
+para este uso (empilhar e montar o caminho), a list é suficiente
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

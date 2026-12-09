@@ -1,0 +1,37 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex06_simulador.py 1
+Exercício 6 · Tarefa 1: eventos 'aabbc.AcdB-ddddddD.BBaA*CCx#', quatro filas de capacidade 4
+────────────────────────────────────────────────────────────────────────────────────────────
+minúscula = chegada · maiúscula = saída · não alfabético = snapshot · t = posição do evento (timestamp lógico)
+ t  evento  tipo       registro
+──  ──────  ─────────  ──────────────────────────────────────────────────────
+ 1  'a'     chegada    A1 entrou em A (1/4)
+ 2  'a'     chegada    A2 entrou em A (2/4)
+ 3  'b'     chegada    B1 entrou em B (1/4)
+ 4  'b'     chegada    B2 entrou em B (2/4)
+ 5  'c'     chegada    C1 entrou em C (1/4)
+ 6  '.'     snapshot   A[A1 A2] · B[B1 B2] · C[C1] · D[]
+ 7  'A'     saída      A1 atendido em A, esperou 6 evento(s), 1º atendimento
+ 8  'c'     chegada    C2 entrou em C (2/4)
+ 9  'd'     chegada    D1 entrou em D (1/4)
+10  'B'     saída      B1 atendido em B, esperou 7 evento(s), 2º atendimento
+11  '-'     snapshot   A[A2] · B[B2] · C[C1 C2] · D[D1]
+12  'd'     chegada    D2 entrou em D (2/4)
+13  'd'     chegada    D3 entrou em D (3/4)
+14  'd'     chegada    D4 entrou em D (4/4)
+15  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+16  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+17  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+18  'D'     saída      D1 atendido em D, esperou 9 evento(s), 3º atendimento
+19  '.'     snapshot   A[A2] · B[B2] · C[C1 C2] · D[D2 D3 D4]
+20  'B'     saída      B2 atendido em B, esperou 16 evento(s), 4º atendimento
+21  'B'     underflow  saída de B sem cliente: fila vazia
+22  'a'     chegada    A3 entrou em A (2/4)
+23  'A'     saída      A2 atendido em A, esperou 21 evento(s), 5º atendimento
+24  '*'     snapshot   A[A3] · B[] · C[C1 C2] · D[D2 D3 D4]
+25  'C'     saída      C1 atendido em C, esperou 20 evento(s), 6º atendimento
+26  'C'     saída      C2 atendido em C, esperou 18 evento(s), 7º atendimento
+27  'x'     inválido   fila 'X' não existe (as filas são ABCD)
+28  '#'     snapshot   A[A3] · B[] · C[] · D[D2 D3 D4]
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

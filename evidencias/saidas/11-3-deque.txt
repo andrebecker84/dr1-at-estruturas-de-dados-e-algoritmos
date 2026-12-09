@@ -1,0 +1,37 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex11_deque.py 3
+Exercício 11 · Tarefa 3: bateria de sequências, cada operação comparada com collections.deque
+─────────────────────────────────────────────────────────────────────────────────────────────
+sequência                  operações  maior tamanho  esvaziou  ops. em vazio (erro)  = collections.deque  invariantes  ponteiros/op.
+─────────────────────────  ─────────  ─────────────  ────────  ────────────────────  ───────────────────  ───────────  ─────────────
+alterna pontas                 1.000              2       250                     0                  sim          sim           3,00
+alterna pontas               100.000              2    25.000                     0                  sim          sim           3,00
+pilha (só esquerda)            1.000             17        43                    48                  sim          sim           2,86
+pilha (só esquerda)          100.000            381       193                   166                  sim          sim           3,00
+fila (direita → esquerda)      1.000            100        10                     3                  sim          sim           3,09
+fila (direita → esquerda)    100.000          9.691         0                     3                  sim          sim           3,10
+enche e esvazia                1.000            100         4                     8                  sim          sim           2,98
+enche e esvazia              100.000            100       495                   990                  sim          sim           2,97
+aleatório                      1.000             16        29                    39                  sim          sim           2,50
+aleatório                    100.000            260       426                   591                  sim          sim           2,56
+invariantes conferidas a cada 1.000 operações e no fim de cada sequência · em vazio, o esperado é EstruturaVaziaError com o oráculo também vazio
+[OK] toda resposta, o conteúdo final nos dois sentidos e as invariantes (next.prev, prev.next, tamanho) conferem
+
+O(1) nas pontas: 100.000 operações sobre deques já com N elementos
+──────────────────────────────────────────────────────────────────
+N (tamanho)  ponteiros escritos  por operação  ns por operação  invariantes
+───────────  ──────────────────  ────────────  ───────────────  ───────────
+      1.000             300.000           3,0              318          sim
+     10.000             300.000           3,0              340          sim
+    100.000             300.000           3,0              332          sim
+  1.000.000             300.000           3,0              364          sim
+operação                    custo  motivo
+──────────────────────────  ─────  ──────────────────────────────────────────────────────
+insert_left / insert_right  O(1)   4 ponteiros entre a sentinela e o vizinho
+remove_left / remove_right  O(1)   2 ponteiros religam os vizinhos do nó removido
+peek_left / peek_right      O(1)   sentinela.next ou sentinela.prev
+len / is_empty              O(1)   tamanho mantido a cada operação
+verificar()                 O(n)   percorre ida e volta: é teste, não entra nas operações
+os ponteiros por operação ficam em 3,0 e o tempo não cresce com N: o custo independe do tamanho
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

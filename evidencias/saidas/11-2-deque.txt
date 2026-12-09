@@ -1,0 +1,33 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex11_deque.py 2
+Exercício 11 · Tarefa 2: Deque sobre a lista duplamente encadeada
+─────────────────────────────────────────────────────────────────
+operação           devolve                                                  depois       len  ponteiros escritos  invariantes
+─────────────────  ───────────────────────────────────────────────────────  ───────────  ───  ──────────────────  ───────────
+insert_right('b')  None                                                     [b]            1                   4          sim
+insert_left('a')   None                                                     [a ⇄ b]        2                   4          sim
+insert_right('c')  None                                                     [a ⇄ b ⇄ c]    3                   4          sim
+peek_left()        'a'                                                      [a ⇄ b ⇄ c]    3                   0          sim
+peek_right()       'c'                                                      [a ⇄ b ⇄ c]    3                   0          sim
+remove_left()      'a'                                                      [b ⇄ c]        2                   2          sim
+remove_right()     'c'                                                      [b]            1                   2          sim
+remove_right()     'b'                                                      []             0                   2          sim
+peek_left()        EstruturaVaziaError: peek_left(): o deque está vazio     []             0                   0          sim
+peek_right()       EstruturaVaziaError: peek_right(): o deque está vazio    []             0                   0          sim
+remove_left()      EstruturaVaziaError: remove_left(): o deque está vazio   []             0                   0          sim
+remove_right()     EstruturaVaziaError: remove_right(): o deque está vazio  []             0                   0          sim
+insert_left('z')   None                                                     [z]            1                   4          sim
+deque vazio: remove_* e peek_* levantam EstruturaVaziaError (subclasse de IndexError) com o nome do método; não devolvo None
+porque None poderia ser um valor guardado · os nós removidos têm prev e next zerados, e o coletor de lixo os libera
+
+uso das duas pontas: palíndromo removendo um caractere de cada lado (sem acentos, pontuação e espaços)
+──────────────────────────────────────────────────────────────────────────────────────────────────────
+texto                                      palíndromo
+─────────────────────────────────────────  ──────────
+'arara'                                           sim
+'Socorram-me, subi no ônibus em Marrocos'         sim
+'deque'                                           não
+'a'                                               sim
+''                                                sim
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

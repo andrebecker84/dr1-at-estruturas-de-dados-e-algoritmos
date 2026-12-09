@@ -1,0 +1,26 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex10_lista_encadeada.py 2
+Exercício 10 · Tarefa 2: insert_at(index, value) e delete_at(index) com validação
+─────────────────────────────────────────────────────────────────────────────────
+início: [10 → 20 → 30]
+operação             devolve                                                                                 lista depois                  len
+───────────────────  ──────────────────────────────────────────────────────────────────────────────────────  ────────────────────────────  ───
+insert_at(0, 5)      None                                                                                    [5 → 10 → 20 → 30]              4
+insert_at(2, 15)     None                                                                                    [5 → 10 → 15 → 20 → 30]         5
+insert_at(5, 40)     None                                                                                    [5 → 10 → 15 → 20 → 30 → 40]    6
+insert_at(7, 99)     IndexError: insert_at(7): o índice deve estar entre 0 e 6 (a lista tem 6 elemento(s))   [5 → 10 → 15 → 20 → 30 → 40]    6
+insert_at(-1, 99)    IndexError: insert_at(-1): o índice deve estar entre 0 e 6 (a lista tem 6 elemento(s))  [5 → 10 → 15 → 20 → 30 → 40]    6
+insert_at('2', 99)   TypeError: o índice deve ser inteiro, não str                                           [5 → 10 → 15 → 20 → 30 → 40]    6
+insert_at(True, 99)  TypeError: o índice deve ser inteiro, não bool                                          [5 → 10 → 15 → 20 → 30 → 40]    6
+delete_at(5)         40                                                                                      [5 → 10 → 15 → 20 → 30]         5
+delete_at(6)         IndexError: delete_at(6): o índice deve estar entre 0 e 4                               [5 → 10 → 15 → 20 → 30]         5
+delete_at(0)         5                                                                                       [10 → 15 → 20 → 30]             4
+delete_at(1)         15                                                                                      [10 → 20 → 30]                  3
+insert_last(50)      None                                                                                    [10 → 20 → 30 → 50]             4
+get(3)               50                                                                                      [10 → 20 → 30 → 50]             4
+get(4)               IndexError: get(4): o índice deve estar entre 0 e 3                                     [10 → 20 → 30 → 50]             4
+[OK] depois de cada operação, inclusive as recusadas, os nós alcançáveis batem com len e a cauda é o último nó
+lista vazia: delete_at(0) → IndexError: delete_at(0): a lista está vazia · insert_at(0, 1) → None → [1]
+insert_at aceita 0..len (len = no fim) e delete_at aceita 0..len−1; negativo, não inteiro e bool são recusados antes de andar
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

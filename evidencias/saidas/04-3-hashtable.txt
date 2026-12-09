@@ -1,0 +1,25 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex04_hashtable.py 3
+Exercício 4 · Tarefa 3: comparações por busca × fator de carga (25.000 chaves aleatórias)
+─────────────────────────────────────────────────────────────────────────────────────────
+limiar  capacidade  α final  comp. achou  teoria 1 + α/2  comp. não achou  teoria α  maior bucket
+──────  ──────────  ───────  ───────────  ──────────────  ───────────────  ────────  ────────────
+  0,25     131.072     0,19         1,10            1,10             0,19      0,19             4
+  0,75      65.536     0,38         1,19            1,19             0,39      0,38             5
+  1,50      32.768     0,76         1,38            1,38             0,77      0,76             6
+  3,00      16.384     1,53         1,76            1,76             1,53      1,53             9
+  6,00       8.192     3,05         2,51            2,53             3,06      3,05            11
+o custo acompanha α, não n: com o limiar fixo, a tabela cresce junto com os dados e a busca fica O(1 + α)
+
+Cenário adversarial: 2.000 chaves múltiplas de 2²⁰ (i · 1.048.576)
+──────────────────────────────────────────────────────────────────
+índice                  capacidade  buckets usados  maior bucket  comp. nas inserções  comp. por busca
+──────────────────────  ──────────  ──────────────  ────────────  ───────────────────  ───────────────
+h mod m (bits baixos)        4.096               1         2.000            1.999.000          1.000,5
+Fibonacci (bits altos)       4.096           1.616             2                  617              1,2
+com h mod m, toda chave cai no bucket 0 em qualquer capacidade até 2²⁰: o rehash não resolve, a busca vira
+linear, O(n), e inserir n chaves custa n(n−1)/2, O(n²)
+o hashing de Fibonacci multiplica pela constante ⌊2⁶⁴/φ⌋ e usa os bits altos: as mesmas chaves se espalham e o custo volta a O(1)
+[OK] o ataque concentra as 2.000 chaves num só bucket com h mod m; com Fibonacci, nenhum bucket passa de 8
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

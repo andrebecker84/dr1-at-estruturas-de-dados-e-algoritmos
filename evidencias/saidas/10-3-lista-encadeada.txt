@@ -1,0 +1,47 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex10_lista_encadeada.py 3
+Exercício 10 · Tarefa 3: custo por operação em Big O
+────────────────────────────────────────────────────
+operação                     com cauda  sem cauda  por quê
+───────────────────────────  ─────────  ─────────  ───────────────────────────────────────────────────────────────────────
+insert_first                 O(1)       O(1)       um nó novo vira a cabeça
+insert_last                  O(1)       O(n)       com cauda, liga direto no último; sem, anda da cabeça até ele
+search(value)                O(n)       O(n)       só se chega a um nó seguindo next desde a cabeça
+delete(value)                O(n)       O(n)       achar o nó é linear; desligá-lo é O(1) com o anterior em mãos
+insert_at / delete_at / get  O(index)   O(index)   anda index − 1 nós até o anterior; no pior caso O(n)
+remover o último             O(n)       O(n)       a cauda não ajuda: sem prev, é preciso achar o penúltimo (Exercício 11)
+__len__                      O(1)       O(1)       o tamanho é mantido a cada inserção e remoção
+__str__ / iteração           O(n)       O(n)       visita todos os nós
+
+experimento: custo da busca linear conforme a posição do alvo (média de 20 buscas)
+──────────────────────────────────────────────────────────────────────────────────
+      n     alvo  search devolve  comparações  µs por busca  ns por comparação
+───────  ───────  ──────────────  ───────────  ────────────  ─────────────────
+  1.000   início               0            1           0,4                440
+  1.000     meio             500          501          55,0                110
+  1.000      fim             999        1.000         132,5                132
+  1.000  ausente              -1        1.000         110,2                110
+ 10.000   início               0            1           0,2                223
+ 10.000     meio            5000        5.001         950,4                190
+ 10.000      fim            9999       10.000       1.635,8                164
+ 10.000  ausente              -1       10.000       1.825,5                183
+100.000   início               0            1           0,5                471
+100.000     meio           50000       50.001       7.115,5                142
+100.000      fim           99999      100.000      14.643,5                146
+100.000  ausente              -1      100.000      14.917,6                149
+comparações = posição + 1 (ou n, se ausente): o tempo cresce 10× quando n cresce 10× e o custo por comparação fica estável: O(n)
+
+decisão de projeto: ponteiro de cauda, medido em n chamadas de insert_last
+──────────────────────────────────────────────────────────────────────────
+    n  saltos com cauda  ms com cauda  saltos sem cauda  (n−1)(n−2)/2  ms sem cauda  tempo ÷ anterior  invariantes
+─────  ────────────────  ────────────  ────────────────  ────────────  ────────────  ────────────────  ───────────
+  500                 0          0,19           124.251       124.251          18,3                 —          sim
+1.000                 0          0,36           498.501       498.501          54,7              3,0×          sim
+2.000                 0          0,65         1.997.001     1.997.001         135,6              2,5×          sim
+4.000                 0          0,96         7.994.001     7.994.001         546,5              4,0×          sim
+sem cauda, a k-ésima inserção anda k − 1 nós: construir a lista custa O(n²); dobrar n quadruplica o tempo
+com cauda, cada insert_last é O(1) e a construção é O(n), ao preço de um ponteiro a mais e de mantê-lo certo em delete, delete_at e concatenar
+mantive a cauda: insert_last é a operação mais usada no projeto (montar listas, fila de ocorrências do índice, partição do Exercício 9)
+[OK] com cauda, nenhum salto em nenhuma inserção no fim
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

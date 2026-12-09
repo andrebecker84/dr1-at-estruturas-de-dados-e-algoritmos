@@ -1,0 +1,45 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex12_motor_busca.py 3
+Exercício 12 · Tarefa 3: ranqueamento, score = Σ tf · idf + 1/(1 + primeira posição)
+────────────────────────────────────────────────────────────────────────────────────
+#  doc   score  termos no documento                                                        texto
+─  ───  ──────  ─────────────────────────────────────────────────────────────────────────  ────────────────────────────────────────────────────
+1    3  11,755  busca: tf 2, 1ª pos. 3 · arvore: tf 2, 1ª pos. 1                           A árvore de busca binária mantém as chaves em ordem…
+2    4   8,439  busca: tf 1, 1ª pos. 9 · lista: tf 1, 1ª pos. 5 · arvore: tf 1, 1ª pos. 1  Uma árvore degenerada vira uma lista encadeada e a …
+3    7   3,002  busca: tf 1, 1ª pos. 1                                                     A busca binária exige o vetor ordenado e descarta m…
+4   12   2,670  lista: tf 1, 1ª pos. 1                                                     A lista duplamente encadeada permite inserir e remo…
+5   13   2,313  lista: tf 1, 1ª pos. 6                                                     O deque é construído sobre a lista duplamente encad…
+6   10   2,295  lista: tf 1, 1ª pos. 7                                                     O índice invertido associa cada termo à lista de do…
+QuickSort (mediana de 3, short 8) sobre 6 pares (−score, doc_id): 7 comparações, 12 cópias, 1 chamadas
+idf = log₂(1 + N/df): termo raro pesa mais · a posição premia o termo que aparece no começo do texto
+consulta (4.000 docs Zipf)  resultados r  comparações  cópias  profundidade  comp. ÷ r·log₂ r  ordem decrescente
+──────────────────────────  ────────────  ───────────  ──────  ────────────  ────────────────  ─────────────────
+t900 OR t901                          47          236     254             5              0,90                sim
+t30 OR t31                         1.130       12.790  10.091            16              1,12                sim
+t5 OR t6                           3.154       40.297  31.125            17              1,10                sim
+t1 OR t2                           3.948       49.939  40.648            18              1,06                sim
+comparações ≈ 1,1 · r·log₂ r e profundidade ≈ 2·log₂ r: o QuickSort do ranqueamento fica no caso médio, O(r log r)
+
+sugestão para termos ausentes: distância de edição com memo na HashTableChained (chave (i, j))
+──────────────────────────────────────────────────────────────────────────────────────────────
+consulta                     ausente  você quis dizer          chamadas sem memo  com memo  = Levenshtein  refazendo a busca
+───────────────────────────  ───────  ───────────────────────  ─────────────────  ────────  ─────────────  ──────────────────────────
+'tabela hahs'                hahs     hash (distância 2)                     481        49            sim  'tabela hash' → [0, 8]
+'arvroe AND binaria'         arvroe   arvore (distância 2)                13.483       109            sim  'arvore AND binaria' → [3]
+'memoizacao OR programacao'  nenhum   todos os termos existem                                              [8, 9]
+'ordenacao' × 'ordenada': 897.625 chamadas sem memo (≈ 3^min(m, n)) contra 217 com memo (≤ 3·(m+1)(n+1)): O(m·n) estados
+
+custo assintótico (T tokens, V termos, h altura da BST, N documentos, q termos na consulta, r resultados)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+etapa                      custo                         de onde vem
+─────────────────────────  ────────────────────────────  ─────────────────────────────────────────────────────────────────────────────────────
+indexação                  O(T) esperado + O(V · h)      1 put/get na hashtable e 1 insert_last O(1) por token; 1 insert na BST por termo novo
+listagem e busca de termo  O(V) · O(h)                   in-order com Stack · descida na BST (h ≥ log₂ V)
+parsing da consulta        O(t)                          shunting-yard: cada token entra e sai da Stack uma vez
+AND / OR                   O(|a| + |b|)                  intercalação de listas crescentes; AND adaptativo: O(|a| · log |b|)
+NOT                        O(N)                          complemento em relação a todos os doc_ids
+ranqueamento               O(Σ df + r · q) + O(r log r)  tabela doc_id → ocorrência por termo; QuickSort médio
+sugestão                   O(V · m · n)                  uma distância de edição O(m·n) por termo do vocabulário (antes da poda)
+diagnóstico                O(V)                          percurso em largura com a Queue
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

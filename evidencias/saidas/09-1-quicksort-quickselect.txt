@@ -1,0 +1,30 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex09_quicksort_quickselect.py 1
+Exercício 9 · Tarefa 1: quicksort(arr, short) com Insertion Sort em subarrays ≤ short, n = 2000
+───────────────────────────────────────────────────────────────────────────────────────────────
+padrão          short  comp. (último)  cópias (último)  prof.  comp. (mediana de 3)  cópias (mediana de 3)  prof.
+──────────────  ─────  ──────────────  ───────────────  ─────  ────────────────────  ─────────────────────  ─────
+ordenado            1       2.000.998                0   2000                22.379                  5.856     11
+ordenado            8       2.000.971               14   1993                18.262                  4.508      9
+ordenado           16       2.000.879               30   1985                16.133                  4.252      8
+ordenado           32       2.000.503               62   1969                14.068                  4.124      7
+reverso             1       1.999.999            3.000   2000                22.379                  8.862     11
+reverso             8       1.999.996            3.030   1993                18.262                  7.514      9
+reverso            16       1.999.992            3.126   1985                16.133                  7.258      8
+reverso            32       1.999.984            3.510   1969                14.068                  7.130      7
+quase ordenado      1       1.916.888              270   1910                22.264                  6.066     12
+quase ordenado      8       1.916.861              284   1903                18.411                  4.778     10
+quase ordenado     16       1.916.783              298   1896                16.343                  4.504      8
+quase ordenado     32       1.916.407              330   1880                14.211                  4.284      7
+aleatório           1          26.243           14.703     24                24.476                 21.285     18
+aleatório           8          25.885           16.397     21                22.761                 19.241     16
+aleatório          16          26.647           18.387     19                23.402                 20.011     14
+aleatório          32          28.934           21.967     17                26.440                 23.525     12
+[OK] as 32 saídas conferem com sorted() (mesma coleção e em ordem)
+pivô no fim: ordenado, reverso e quase ordenado caem no pior caso, ~n²/2 = 2.000.000 comparações e profundidade ≈ n = 2000
+mediana de 3: o pivô divide ao meio nos quatro padrões, ~n·log₂n = 21.932 comparações e profundidade ≈ log₂ n
+short que somou menos comparações + cópias (mediana de 3): ordenado: 32, reverso: 32, quase ordenado: 32, aleatório: 8
+nos padrões quase em ordem, o trecho curto já está quase ordenado e o Insertion Sort é linear nele: short 32 vence
+no aleatório, o trecho curto é desordenado e o Insertion Sort é quadrático nele: o ganho para em short ≈ 8 e depois piora
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

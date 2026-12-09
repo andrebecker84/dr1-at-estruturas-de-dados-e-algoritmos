@@ -1,0 +1,29 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex09_quicksort_quickselect.py 3
+Exercício 9 · Tarefa 3: partição numa SinglyLinkedList em menores, iguais e maiores que o pivô
+──────────────────────────────────────────────────────────────────────────────────────────────
+entrada: [5a → 3a → 8a → 5b → 1a → 5c → 9a → 3b → 8b → 2a]   pivô 5 (a letra marca a ordem de chegada dos valores iguais)
+parte    nós
+───────  ───────────────────
+menores  [3a → 1a → 3b → 2a]
+iguais   [5a → 5b → 5c]
+maiores  [8a → 9a → 8b]
+16 comparações · 10 saltos · 20 ponteiros escritos · 0 cópias de valor
+[OK] estável (3a antes de 3b, 5a 5b 5c) e os nós são os mesmos objetos: só os ponteiros next mudaram
+
+QuickSort na lista (pivô = valor da cauda, partição em três, concatenação O(1)) × QuickSort no array
+────────────────────────────────────────────────────────────────────────────────────────────────────
+entrada                   n  ordenou  comp. lista   saltos  ponteiros  cópias  prof.  comp. array  cópias array  prof.  ms lista  ms array
+────────────────────  ─────  ───────  ───────────  ───────  ─────────  ──────  ─────  ───────────  ────────────  ─────  ────────  ────────
+aleatório             5.000      sim      114.170   74.650    161.000       0     29       78.343        40.662     30      31,8      10,2
+50 valores distintos  5.000      sim       45.561   27.934     56.026       0     11       62.423        61.260     21       9,7       9,8
+ordenado              1.000      sim      501.498  500.499  1.002.996       0   1000      500.498             0   1000     133,6      42,5
+sem índice: buscar o elemento do meio para uma mediana de 3 custou 2.500 saltos (no array, 1 acesso)
+e a partição de Hoare precisa de um ponteiro andando para trás, que a lista simples não tem (não há prev)
+por isso a lista usa o pivô da cauda (O(1)) e uma única passada para a frente que religa nós: O(n) por partição, sem nenhuma troca de valores
+o total continua O(n log n) médio e O(n²) no pior (ordenado: profundidade n)
+com muitos repetidos, a parte 'iguais' sai inteira da recursão: a lista faz menos comparações que o array
+no array, acesso direto e localidade de cache; na lista, um ponteiro seguido por nó e nós espalhados na memória
+mesma ordem de grandeza, constante maior: no aleatório, a lista gasta mais tempo que o array (colunas ms)
+becker@alienwarePC  ~/DR1_AT  v3.15.2  0s
+❯

@@ -1,0 +1,19 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex05_pilha_fila_expressao.py 3
+Exercício 5 · Tarefa 3: pós-ordem recursiva × iterativa com Stack (limite de recursão: 1000)
+────────────────────────────────────────────────────────────────────────────────────────────
+árvore          nós  altura       recursiva  chamadas  pilha de chamadas  iterativa  pico da Stack
+───────────  ──────  ──────  ──────────────  ────────  ─────────────────  ─────────  ─────────────
+equilibrada      15       3               8        15                  4          8              7
+equilibrada     999       9             500       999                 10        500             18
+equilibrada   9.999      13           5.000     9.999                 14      5.000             25
+equilibrada  99.999      16          50.000    99.999                 17     50.000             32
+degenerada       15       7               8        15                  8          8             15
+degenerada      999     499             500       999                500        500            999
+degenerada    9.999   4.999  RecursionError         —            > 1.000      5.000          9.999
+degenerada   99.999  49.999  RecursionError         —            > 1.000     50.000         99.999
+[OK] as duas avaliações dão o mesmo valor sempre que a recursiva termina; a iterativa termina em todos os casos
+tempo O(n) nas duas: cada nó é visitado uma vez · memória O(altura): quadros de chamada na recursiva, itens da Stack na iterativa
+a árvore degenerada tem altura n − 1: a recursiva estoura o limite do Python; a iterativa só depende da memória
+becker@alienwarePC  ~/DR1_AT  v3.15.2  0s
+❯

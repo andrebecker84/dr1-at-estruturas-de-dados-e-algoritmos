@@ -1,0 +1,23 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex06_simulador.py 2
+Exercício 6 · Tarefa 2: identificadores, erros registrados e consistência do estado
+───────────────────────────────────────────────────────────────────────────────────
+ t  evento  erro       contexto registrado
+──  ──────  ─────────  ───────────────────────────────────────────────────
+15  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+16  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+17  'd'     overflow   chegada em D recusada: fila cheia 4/4 [D1 D2 D3 D4]
+21  'B'     underflow  saída de B sem cliente: fila vazia
+27  'x'     inválido   fila 'X' não existe (as filas são ABCD)
+
+fila  entraram  overflow  atendidos  underflow  na fila  quem ficou  espera média
+────  ────────  ────────  ─────────  ─────────  ───────  ──────────  ────────────
+A            3         0          2          0        1  A3                  13,5
+B            2         0          2          1        0  —                   11,5
+C            2         0          2          0        0  —                   19,0
+D            4         3          1          0        3  D2 D3 D4             9,0
+registros: chegada 11 · snapshot 5 · saída 7 · overflow 3 · underflow 1 · inválido 1
+[OK] um registro por evento: a simulação não parou em nenhum erro
+[OK] entraram = atendidos + na fila, identificadores sequenciais por fila e BST válida
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

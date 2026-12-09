@@ -1,0 +1,30 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex08_programacao_dinamica.py 2
+Exercício 8 · Tarefa 2: memoização na HashTableChained (chave = valor que falta), moedas (1, 3, 4)
+──────────────────────────────────────────────────────────────────────────────────────────────────
+amount  mínimo  chamadas sem memo  chamadas com memo  estados resolvidos  chamadas ÷ (amount+1)  rehashes do memo    ms
+──────  ──────  ─────────────────  ─────────────────  ──────────────────  ─────────────────────  ────────────────  ────
+     5       2                 15                 11                   6                   1,83                 0  0,08
+    10       3                168                 26                  11                   2,36                 1  0,04
+    15       4              1.869                 41                  16                   2,56                 2  0,06
+    20       5             20.736                 56                  21                   2,67                 2  0,09
+    25       7            229.970                 71                  26                   2,73                 3  0,12
+    30       8          2.550.408                 86                  31                   2,77                 3  0,15
+   100      25           inviável                296                 101                   2,93                 5  0,56
+   800     200           inviável              2.396                 801                   2,99                 8  3,70
+com memo, cada valor é resolvido uma vez e abre até 3 ramos: chamadas ≤ 1 + amount · |coins|, O(amount · |coins|) tempo e O(amount) memória
+sem memo, Θ(φⁿ): em amount = 30 a recursão pura faz 2.550.408 chamadas, a memoizada faz 86
+
+a chave do memo: estado mínimo suficiente
+─────────────────────────────────────────
+o resultado de uma chamada depende só de (amount, coins); coins não muda dentro de uma execução, então a chave é amount
+tabela usada          coins               min_coins(10)  correto
+────────────────────  ──────────────────  ─────────────  ───────
+memo novo             (1, 5, 10, 25, 50)              1      sim
+o mesmo memo de cima  (1, 3, 4)                       1      não
+memo novo             (1, 3, 4)                       3      sim
+reaproveitando a tabela, min_coins(10, (1, 3, 4)) devolve 1, o valor guardado para a moeda de 10, quando o certo é 3 (4 + 3 + 3)
+ou cada execução usa um memo novo (o que o código faz), ou a chave precisa ser (amount, coins); amount sozinho basta dentro de uma execução
+[OK] a chave amount é suficiente dentro de uma execução e insuficiente entre execuções com moedas diferentes
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

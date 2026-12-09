@@ -1,0 +1,47 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex12_motor_busca.py 2
+Exercício 12 · Tarefa 2: consultas booleanas (Stack: infixa → pós-fixa → avaliação)
+───────────────────────────────────────────────────────────────────────────────────
+consulta                       tokens (AND implícito)           pós-fixa                     doc_ids                 comparações  = referência
+─────────────────────────────  ───────────────────────────────  ───────────────────────────  ──────────────────────  ───────────  ────────────
+hash                           hash                             hash                         [0, 8]                            0           sim
+busca AND binaria              busca AND binaria                busca binaria AND            [3, 7]                            6           sim
+(pilha OR fila) AND ordem      ( pilha OR fila ) AND ordem      pilha fila OR ordem AND      [1, 2]                            7           sim
+lista AND NOT duplamente       lista AND NOT duplamente         lista duplamente NOT AND     [4, 10]                          25           sim
+arvore busca                   arvore AND busca                 arvore busca AND             [3, 4]                            6           sim
+quicksort OR quickselect       quicksort OR quickselect         quicksort quickselect OR     [5, 6]                            2           sim
+NOT (hash OR lista OR arvore)  NOT ( hash OR lista OR arvore )  hash lista OR arvore OR NOT  [1, 2, 5, 6, 7, 9, 11]           20           sim
+particao AND mediana           particao AND mediana             particao mediana AND         [6]                               2           sim
+[OK] as 8 respostas batem com a avaliação por conjuntos (set) feita à parte
+NOT > AND > OR · AND: intercalação das listas crescentes · OR: intercalação sem repetir · NOT: complemento em relação aos doc_ids
+operadores só em maiúsculas, como nos buscadores: 'and' minúsculo é termo, e consultar('and') = [11] (o doc que fala dos operadores)
+consulta inválida  resultado
+─────────────────  ─────────────────────────────────────────────────────────
+'(hash AND fila'   ConsultaInvalida: '(' sem ')' correspondente
+'hash AND'         ConsultaInvalida: AND precisa de 2 operandos, mas há 1
+'OR fila'          ConsultaInvalida: OR precisa de 2 operandos, mas há 1
+'hash)'            ConsultaInvalida: ')' na posição 2 sem '(' correspondente
+'()'               ConsultaInvalida: consulta '()' sem nenhum termo
+''                 ConsultaInvalida: consulta vazia
+'hash AND ###'     ConsultaInvalida: termo '###' sem letras nem dígitos
+
+diagnóstico da BST por largura (Queue): 101 termos, altura 11 contra mínima 6, 71,3% dos nós com |h(esq) − h(dir)| ≤ 1
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+nível  termos  ocupação (÷ 2ⁿ)  termos do nível, da esquerda para a direita
+─────  ──────  ───────────────  ────────────────────────────────────────────────────────────────────────────────────────────────
+    0       1             100%  guarda
+    1       2             100%  encadeamento valor
+    2       4             100%  chave fila tabela vira
+    3       6              75%  atender colisoes fifo hash ultimo vetor
+    4       8              50%  altura binaria chegada elemento exige pares torno usada
+    5      12              38%  achar arvore auditoria busca chaves custa empilhado evita listas resolvidas tempo usa
+    6      14              22%  aparece associa buffer caso comparacao degenerada elementos encadeada eventos lifo ordem pilha …
+    7      12               9%  and compara correcoes descarta indice linear mantem ordenacao passa primeiro resultado segue
+    8      14               5%  consultas deque distancia indexados invertido lista logs mesma ordenado particiona permite pivo…
+    9      13               3%  constante dinamica duas inserir mediana metade palavras particao pior pontas quicksort serve su…
+   10       7               1%  construido documentos edicao memoizacao numa quadratica recalculo
+   11       8               0%  duplamente ele not or programacao quickselect rapidas remover
+os níveis 0 a 2 estão cheios; depois a ocupação cai e a árvore se alonga
+inserida na ordem de aparição dos termos, sem rebalanceamento, ela fica 5 níveis acima da mínima: a busca custa até h + 1 comparações
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

@@ -1,0 +1,32 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 --version
+Python 3.15.2
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex01_buscas.py 1
+Exercício 1 · Tarefa 1: comparações de chaves por cenário e escala (alvo ausente = número ímpar)
+────────────────────────────────────────────────────────────────────────────────────────────────
+        n  cenário    linear melhor  linear médio  linear pior  binária média  binária pior  log₂ n
+─────────  ─────────  ─────────────  ────────────  ───────────  ─────────────  ────────────  ──────
+      100  ordenado               1            50          100           10,9            14     6,6
+      100  reverso                1            50          100       recusada  pré-condição     6,6
+      100  aleatório              1            50          100       recusada  pré-condição     6,6
+    1.000  ordenado               1           492        1.000           16,5            20    10,0
+    1.000  reverso                1           492        1.000       recusada  pré-condição    10,0
+    1.000  aleatório              1           492        1.000       recusada  pré-condição    10,0
+   10.000  ordenado               1         4.916       10.000           24,7            26    13,3
+   10.000  reverso                1         4.916       10.000       recusada  pré-condição    13,3
+   10.000  aleatório              1         4.916       10.000       recusada  pré-condição    13,3
+  100.000  ordenado               1        49.159      100.000           31,5            34    16,6
+  100.000  reverso                1        49.159      100.000       recusada  pré-condição    16,6
+  100.000  aleatório              1        49.159      100.000       recusada  pré-condição    16,6
+1.000.000  ordenado               1       491.582    1.000.000           36,1            40    19,9
+1.000.000  reverso                1       491.582    1.000.000       recusada  pré-condição    19,9
+1.000.000  aleatório              1       491.582    1.000.000       recusada  pré-condição    19,9
+linear: o custo depende da posição do alvo, não da ordem do vetor; as mesmas posições dão as mesmas contagens
+reverso e aleatório: a binária recusa o vetor (Tarefa 2)
+depois de ordenar uma cópia, ela custa o mesmo que no ordenado: 37,1 comparações em média (n = 10⁶)
+[OK] posições corretas para alvos presentes e -1 para ausentes, nas duas buscas
+[OK] linear no pior caso: exatamente n comparações, em qualquer cenário
+[OK] binária: no máximo 2·⌊log₂ n⌋ + 2 comparações (igualdade e menor contam separadas)
+becker@alienwarePC  ~/DR1_AT  v3.15.2  4s
+❯

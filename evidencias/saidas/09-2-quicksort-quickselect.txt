@@ -1,0 +1,28 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex09_quicksort_quickselect.py 2
+Exercício 9 · Tarefa 2: quickselect(arr, goal_index) × ordenar tudo e indexar (pivô mediana de 3)
+─────────────────────────────────────────────────────────────────────────────────────────────────
+      n  goal_index    valor  comp. select  cópias select  comp. ÷ n  comp. sort  cópias sort  sort ÷ select  ms select  ms sort
+───────  ──────────  ───────  ────────────  ─────────────  ─────────  ──────────  ───────────  ─────────────  ─────────  ───────
+  1.000           0        0         2.273          1.572       2,27      10.529        9.363            5,2        0,3      1,4
+  1.000         500    1.000         2.917          1.968       2,92      10.529        9.363            4,1        0,4      1,3
+  1.000         999    1.998         1.568          1.047       1,57      10.529        9.363            7,6        0,2      1,3
+ 10.000           0        0        18.420         12.756       1,84     150.931      116.244            8,6        2,8     19,1
+ 10.000       5.000   10.000        36.537         19.323       3,65     150.931      116.244            4,8        3,8     19,0
+ 10.000       9.999   19.998        16.746          7.860       1,67     150.931      116.244           10,9        1,7     20,5
+100.000           0        0       265.550        158.571       2,66   1.876.250    1.401.373            7,7       47,9    251,9
+100.000      50.000  100.000       268.093        161.670       2,68   1.876.250    1.401.373            7,6       47,5    265,1
+100.000      99.999  199.998       131.521         61.887       1,32   1.876.250    1.401.373           16,9       27,3    297,2
+[OK] o valor devolvido é o que fica em goal_index na lista ordenada
+quickselect só continua no lado que contém goal_index: n + n/2 + n/4 + ... ≈ 2n a 3n comparações, O(n) médio; ordenar é O(n log n)
+
+pior caso do quickselect: vetor ordenado, pivô no fim, goal_index = 0
+─────────────────────────────────────────────────────────────────────
+    n  comp. (último)   n(n−1)/2  partições (último)  comp. (mediana de 3)  partições (mediana de 3)
+─────  ──────────────  ─────────  ──────────────────  ────────────────────  ────────────────────────
+  500         125.248    124.750                 500                 1.013                         9
+1.000         500.498    499.500                1000                 2.016                        10
+2.000       2.000.998  1.999.000                2000                 4.019                        11
+com o pivô no fim, cada partição só tira o próprio pivô: O(n²) · a mediana de 3 volta a dividir ao meio
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

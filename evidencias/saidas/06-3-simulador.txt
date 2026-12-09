@@ -1,0 +1,32 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex06_simulador.py 3
+Exercício 6 · Tarefa 3: índice dos atendidos numa BST com chave = identificador ('B2' < 'B10')
+──────────────────────────────────────────────────────────────────────────────────────────────
+id (in-order)  fila  ordem de atendimento  t chegada  t saída  espera
+─────────────  ────  ────────────────────  ─────────  ───────  ──────
+A1             A                       1º          1        7       6
+A2             A                       5º          2       23      21
+B1             B                       2º          3       10       7
+B2             B                       4º          4       20      16
+C1             C                       6º          5       25      20
+C2             C                       7º          8       26      18
+D1             D                       3º          9       18       9
+buscar('B2') → 4º atendido, saiu em t = 20 · 4 comparações
+buscar('D3') → não atendido · 3 comparações
+buscar('A9') → não atendido · 3 comparações
+
+Custo por operação em escala: 4 filas de capacidade 50, três padrões de entrada
+───────────────────────────────────────────────────────────────────────────────
+padrão       eventos  atendidos  overflow  underflow  altura BST  log₂ n  comp/inserção  comp/busca
+───────────  ───────  ─────────  ────────  ─────────  ──────────  ──────  ─────────────  ──────────
+equilibrado    1.000        454         0         47         128     8,8           59,6        60,6
+equilibrado   10.000      4.718       127        118       1.235    12,2          592,7       593,7
+sobrecarga     1.000        240       308          0          65     7,9           32,0        33,0
+sobrecarga    10.000      2.285     5.025          0         603    11,2          288,0       289,0
+ocioso         1.000        287         0        410          86     8,2           38,7        39,7
+ocioso        10.000      3.033         0      3.721         790    11,6          382,1       383,1
+chegada e saída na fila: O(1) · snapshot: O(clientes nas filas) · inserção e busca na BST: O(h) · listagem: O(n)
+os ids de uma fila chegam em ordem crescente (A1, A2, ...): a BST cresce como 4 espinhas e h fica em ≈ n/4, O(n)
+uma árvore balanceada (AVL) levaria h a O(log n); se a ordem não importasse, a HashTableChained daria O(1)
+becker@alienwarePC  ~/DR1_AT  v3.15.2  5s
+❯

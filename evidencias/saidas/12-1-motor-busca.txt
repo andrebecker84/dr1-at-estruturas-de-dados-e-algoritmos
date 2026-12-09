@@ -1,0 +1,51 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex12_motor_busca.py 1
+Exercício 12 · Tarefa 1: índice invertido sobre 14 documentos definidos em dados.py
+───────────────────────────────────────────────────────────────────────────────────
+doc  texto
+───  ─────────────────────────────────────────────────────────────────────────────────────────────
+  0  A tabela hash guarda pares chave e valor; colisões são resolvidas por encadeamento em listas.
+  1  A pilha segue a ordem LIFO: o último elemento empilhado é o primeiro a sair.
+  2  A fila segue a ordem FIFO e é usada para atender requisições na ordem de chegada.
+  3  A árvore de busca binária mantém as chaves em ordem; a busca custa a altura da árvore.
+  4  Uma árvore degenerada vira uma lista encadeada e a busca passa a ser linear.
+  5  O QuickSort particiona o vetor em torno de um pivô; no pior caso a ordenação é quadrática.
+  6  O QuickSelect usa a mesma partição do QuickSort para achar a mediana em tempo linear.
+  7  A busca binária exige o vetor ordenado e descarta metade dos elementos a cada comparação.
+  8  Memoização guarda o resultado de cada subproblema numa tabela hash e evita recálculo.
+  9  A distância de edição compara duas palavras com programação dinâmica e sugere correções.
+ 10  O índice invertido associa cada termo à lista de documentos em que ele aparece.
+ 11  Logs de auditoria são indexados por termo para consultas rápidas com AND, OR e NOT.
+ 12  A lista duplamente encadeada permite inserir e remover nas duas pontas em tempo constante.
+ 13  O deque é construído sobre a lista duplamente encadeada e serve de buffer de eventos.
+tokenizar(doc 3): minúsculas, sem acento, sem pontuação e sem stopwords, com a posição original de cada termo
+  arvore@1 busca@3 binaria@4 mantem@5 chaves@7 ordem@9 busca@11 custa@12 altura@14 arvore@16
+índice: 101 termos · 126 tokens · HashTableChained com 256 buckets, carga 0,39, 5 rehashes, maior bucket 3
+
+termo → SinglyLinkedList de ocorrências (doc_id, posições), em ordem de doc_id
+──────────────────────────────────────────────────────────────────────────────
+termo      df  ocorrências
+─────────  ──  ──────────────────────────────────────────────
+busca       3  [(3, [3, 11]) → (4, [9]) → (7, [1])]
+arvore      2  [(3, [1, 16]) → (4, [1])]
+lista       4  [(4, [5]) → (10, [7]) → (12, [1]) → (13, [6])]
+encadeada   3  [(4, [6]) → (12, [3]) → (13, [8])]
+hash        2  [(0, [2]) → (8, [9])]
+ordem       3  [(1, [4]) → (2, [4, 13]) → (3, [9])]
+
+BST de termos: 101 nós, altura 11 (a mínima seria 6)
+────────────────────────────────────────────────────
+  achar altura and aparece arvore associa atender auditoria binaria buffer busca caso chave chaves chegada colisoes compara comparacao constante
+  construido consultas correcoes custa degenerada deque descarta dinamica distancia documentos duas duplamente edicao ele elemento elementos
+  empilhado encadeada encadeamento eventos evita exige fifo fila guarda hash indexados indice inserir invertido lifo linear lista listas logs …
+busca na BST  achou  comparações  df
+────────────  ─────  ───────────  ──
+busca           sim            6   3
+quicksort       sim           10   2
+arvore          sim            6   2
+deque           sim            9   1
+heap            não            9   0
+zebra           não            3   0
+[OK] in-order da BST = chaves da hashtable ordenadas; invariantes das duas estruturas conferem
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

@@ -1,0 +1,32 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex02_ordenacoes.py 3
+Exercício 2 · Tarefa 3: a BST, inserida com [50 30 70 20 40 60 80 30] (a repetida soma no count do nó)
+──────────────────────────────────────────────────────────────────────────────────────────────────────
+operação    devolve  comparações  caso                               in-order depois         raiz  altura  invariante
+──────────  ───────  ───────────  ─────────────────────────────────  ──────────────────────  ────  ──────  ──────────
+search(60)  nó 60              3  achou na descida 50 → 70 → 60      20 30×2 40 50 60 70 80    50       2         sim
+search(65)  None               3  ausente                            20 30×2 40 50 60 70 80    50       2         sim
+delete(20)  True               3  folha: só sai                      30×2 40 50 60 70 80       50       2         sim
+delete(30)  True               2  repetida: count 2 → 1              30 40 50 60 70 80         50       2         sim
+delete(30)  True               2  um filho (40) sobe para o lugar    40 50 60 70 80            50       2         sim
+delete(50)  True               1  dois filhos: recebe o sucessor 60  40 60 70 80               60       2         sim
+delete(99)  False              3  ausente                            40 60 70 80               60       2         sim
+invariante conferida a cada passo: esquerda < nó < direita em toda a árvore, e contagem de nós e ocorrências
+
+Ordenar com a BST (inserções + in-order) e comparar com o Insertion Sort
+────────────────────────────────────────────────────────────────────────
+padrão              n  BST comparações  altura  BST ÷ n·log₂ n  insertion comp  insertion cópias  menos comparações
+──────────────  ─────  ───────────────  ──────  ──────────────  ──────────────  ────────────────  ─────────────────
+ordenado          500          124.750     499           27,83             499               998  insertion
+ordenado        2.000        1.999.000   1.999           91,15           1.999             3.998  insertion
+reverso           500          124.750     499           27,83         124.750           125.748  insertion
+reverso         2.000        1.999.000   1.999           91,15       1.999.000         2.002.998  insertion
+quase ordenado    500          117.587     477           26,23             522             1.021  insertion
+quase ordenado  2.000        1.904.423   1.910           86,83           2.089             4.088  insertion
+aleatório         500            4.535      16            1,01          61.682            62.186  BST
+aleatório       2.000           24.179      23            1,10       1.028.183         1.030.193  BST
+[OK] in-order de todas as árvores igual à entrada ordenada, e a invariante da BST vale em todas
+ordenado, reverso e quase ordenado degeneram a BST numa lista (altura ≈ n): n(n−1)/2 comparações, O(n²)
+aleatório: altura perto de 2·log₂ n e ≈ 1,1·n·log₂ n comparações, O(n log n), contra ≈ n²/4 do insertion
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯

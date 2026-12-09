@@ -1,0 +1,27 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex07_diretorios.py 2
+Exercício 7 · Tarefa 2: DirectoryTree com validações (política de delete no rodapé)
+───────────────────────────────────────────────────────────────────────────────────
+operação                            resultado                                                                                   nós  invariantes
+──────────────────────────────────  ──────────────────────────────────────────────────────────────────────────────────────────  ───  ───────────
+insert('/docs/notas.md', arquivo)   nó 'notas.md' (arquivo)                                                                      22          sim
+insert('/docs/notas.md', arquivo)   CaminhoJaExiste: o caminho já existe                                                         22          sim
+insert('/README.md/x', arquivo)     NaoEDiretorio: '/README.md' é um arquivo                                                     22          sim
+insert('/tmp/log.txt', arquivo)     CaminhoInexistente: o diretório pai não existe                                               22          sim
+insert('docs/a.md', arquivo)        CaminhoInvalido: caminho 'docs/a.md': deve ser absoluto, começando por '/'                   22          sim
+insert('/src/../x', diretorio)      CaminhoInvalido: caminho '/src/../x': componente vazio, '.' ou '..'                          22          sim
+search('/src/estruturas/fila.py')   nó 'fila.py' (arquivo)                                                                       22          sim
+search('/src/estruturas/deque.py')  None (não existe)                                                                            22          sim
+delete('/docs/notas.md')            1                                                                                            21          sim
+delete('/dados/limpos')             1                                                                                            20          sim
+delete('/src')                      DiretorioNaoVazio: o diretório tem 3 filho(s); use recursivo=True para remover a subárvore   20          sim
+delete('/src', recursivo=True)      8                                                                                            12          sim
+delete('/src/main.py')              CaminhoInexistente: o caminho não existe                                                     12          sim
+delete('/')                         CaminhoInvalido: a raiz '/' não pode ser removida                                            12          sim
+walk depois das operações:
+  / /README.md /dados /dados/brutos /dados/brutos/2026 /dados/brutos/2026/fev.csv /dados/brutos/2026/jan.csv /docs /docs/imagens
+  /docs/imagens/grafico.png /docs/imagens/tela.png /docs/relatorio.md
+política: arquivo e diretório vazio saem direto; diretório com filhos exige recursivo=True e remove a subárvore toda (como rm -r); a raiz não sai
+[OK] depois de cada operação, pai e filho apontam um para o outro, os nomes são únicos e o tamanho bate com o walk
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

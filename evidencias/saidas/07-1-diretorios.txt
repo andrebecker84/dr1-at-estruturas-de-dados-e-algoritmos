@@ -1,0 +1,39 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex07_diretorios.py 1
+Exercício 7 · Tarefa 1: a árvore em memória (nós com nome, tipo e filhos) e walk(root) em pré-ordem
+───────────────────────────────────────────────────────────────────────────────────────────────────
+  /                      /
+  │  README.md                         /README.md
+  │  dados/                 /dados
+  │  │  brutos/                /dados/brutos
+  │  │  │  2026/                  /dados/brutos/2026
+  │  │  │  │  fev.csv                           /dados/brutos/2026/fev.csv
+  │  │  │  │  jan.csv                           /dados/brutos/2026/jan.csv
+  │  │  limpos/                /dados/limpos
+  │  docs/                  /docs
+  │  │  imagens/               /docs/imagens
+  │  │  │  grafico.png                       /docs/imagens/grafico.png
+  │  │  │  tela.png                          /docs/imagens/tela.png
+  │  │  relatorio.md                      /docs/relatorio.md
+  │  src/                   /src
+  │  │  estruturas/            /src/estruturas
+  │  │  │  __init__.py                       /src/estruturas/__init__.py
+  │  │  │  fila.py                           /src/estruturas/fila.py
+  │  │  │  pilha.py                          /src/estruturas/pilha.py
+  │  │  main.py                           /src/main.py
+  │  │  testes/                /src/testes
+  │  │  │  test_fila.py                      /src/testes/test_fila.py
+21 caminhos · 21 chamadas (uma por nó) · profundidade 5 · 47 cópias de caminho na composição
+caso base: arquivo ou diretório vazio devolve só o próprio caminho · composição: o nó, depois a lista de cada filho
+
+walk em escala: árvores com largura 3 e 2 arquivos por diretório
+────────────────────────────────────────────────────────────────
+níveis de diretório   nós N  chamadas  profundidade h   cópias  cópias ÷ N  um caminho por nó
+───────────────────  ──────  ────────  ──────────────  ───────  ──────────  ─────────────────
+                  2      39        39               4       89        2,28                sim
+                  4     363       363               6    1.520        4,19                sim
+                  6   3.279     3.279               8   20.231        6,17                sim
+                  8  29.523    29.523              10  241.118        8,17                sim
+chamadas = N, O(N) · pilha de chamadas = h + 1 · cada caminho é recopiado uma vez por ancestral: O(N · h) cópias
+becker@alienwarePC  ~/DR1_AT  v3.15.2  0s
+❯

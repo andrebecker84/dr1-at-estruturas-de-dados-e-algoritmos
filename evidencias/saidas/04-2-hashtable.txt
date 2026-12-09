@@ -1,0 +1,19 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex04_hashtable.py 2
+Exercício 4 · Tarefa 2: rehash ao passar do limiar α > 0,75 (capacidade inicial 8, chaves 'k0', 'k1', ...)
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+rehash  na inserção nº     capacidade  α antes  α depois  pares movidos  todas acessíveis
+──────  ──────────────  ─────────────  ───────  ────────  ─────────────  ────────────────
+     1               7         8 → 16    0,875     0,438              7               sim
+     2              13        16 → 32    0,812     0,406             13               sim
+     3              25        32 → 64    0,781     0,391             25               sim
+     4              49       64 → 128    0,766     0,383             49               sim
+     5              97      128 → 256    0,758     0,379             97               sim
+     6             193      256 → 512    0,754     0,377            193               sim
+     7             385    512 → 1.024    0,752     0,376            385               sim
+     8             769  1.024 → 2.048    0,751     0,375            769               sim
+     9           1.537  2.048 → 4.096    0,750     0,375          1.537               sim
+[OK] depois de cada um dos 9 rehashes, as chaves já inseridas continuam acessíveis com o valor certo
+3.075 pares movidos para 3.000 inserções: 1,02 por inserção, menos que 2 (dobrar a capacidade deixa o rehash O(1) amortizado)
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

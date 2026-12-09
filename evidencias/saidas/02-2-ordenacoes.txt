@@ -1,0 +1,36 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex02_ordenacoes.py 2
+Exercício 2 · Tarefa 2: comparações e cópias por padrão de entrada (semente 42)
+───────────────────────────────────────────────────────────────────────────────
+padrão              n  bubble comp  bubble cópias  selection comp  selection cópias  insertion comp  insertion cópias
+──────────────  ─────  ───────────  ─────────────  ──────────────  ────────────────  ──────────────  ────────────────
+ordenado          250          249              0          31.125                 0             249               498
+ordenado          500          499              0         124.750                 0             499               998
+ordenado        1.000          999              0         499.500                 0             999             1.998
+ordenado        2.000        1.999              0       1.999.000                 0           1.999             3.998
+reverso           250       31.125         93.375          31.125               375          31.125            31.623
+reverso           500      124.750        374.250         124.750               750         124.750           125.748
+reverso         1.000      499.500      1.498.500         499.500             1.500         499.500           501.498
+reverso         2.000    1.999.000      5.997.000       1.999.000             3.000       1.999.000         2.002.998
+quase ordenado    250          626             36          31.125                30             261               510
+quase ordenado    500          967             69         124.750                69             522             1.021
+quase ordenado  1.000        1.979            132         499.500               132           1.043             2.042
+quase ordenado  2.000        4.855            270       1.999.000               270           2.089             4.088
+aleatório         250       30.921         46.854          31.125               732          15.863            16.116
+aleatório         500      124.302        183.564         124.750             1.482          61.682            62.186
+aleatório       1.000      498.434        745.335         499.500             2.985         249.438           250.443
+aleatório       2.000    1.996.217      3.078.585       1.999.000             5.985       1.028.183         1.030.193
+
+Quem mais ganha com o quase ordenado (n = 2.000): custo em relação ao aleatório
+───────────────────────────────────────────────────────────────────────────────
+algoritmo  comp quase ordenado  do aleatório  cópias quase ordenado  do aleatório  comp ao dobrar n (aleatório)
+─────────  ───────────────────  ────────────  ─────────────────────  ────────────  ────────────────────────────
+bubble                   4.855          0,2%                    270          0,0%                         ×4,00
+selection            1.999.000        100,0%                    270          4,5%                         ×4,00
+insertion                2.089          0,2%                  4.088          0,4%                         ×4,12
+quase ordenado com o menor no fim: bubble 1.999.000, selection 1.999.000, insertion 3.997 comparações
+[OK] as 48 ordenações conferem com a entrada e estão em ordem
+insertion custa n − 1 + inversões, qualquer que seja a posição da desordem
+o bubble precisa de uma passada por casa que um elemento recua, e o menor no fim recua n − 1 casas
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

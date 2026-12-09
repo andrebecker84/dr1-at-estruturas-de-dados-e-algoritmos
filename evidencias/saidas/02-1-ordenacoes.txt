@@ -1,0 +1,23 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex02_ordenacoes.py 1
+Exercício 2 · Tarefa 1: as três ordenações em [5 2 4 6 1 3] (troca = 3 cópias)
+──────────────────────────────────────────────────────────────────────────────
+algoritmo  saída          comparações  cópias
+─────────  ─────────────  ───────────  ──────
+bubble     [1 2 3 4 5 6]           14      27
+selection  [1 2 3 4 5 6]           15       9
+insertion  [1 2 3 4 5 6]           12      19
+insertion: cada passada copia o elemento para temp (1), desloca os maiores (1 por casa) e grava temp (1)
+
+Pior caso conferido com as fórmulas: vetor reverso, n = 100
+───────────────────────────────────────────────────────────
+algoritmo  comparações  fórmula   cópias  fórmula
+─────────  ───────────  ────────  ──────  ─────────────────
+bubble           4.950  n(n−1)/2  14.850  3·n(n−1)/2
+selection        4.950  n(n−1)/2     150  3·⌊n/2⌋
+insertion        4.950  n(n−1)/2   5.148  n(n−1)/2 + 2(n−1)
+[OK] bubble: n(n−1)/2 comparações e uma troca por comparação
+[OK] selection: só ⌊n/2⌋ trocas, porque cada uma põe dois valores no lugar
+[OK] insertion: n(n−1)/2 deslocamentos mais temp e gravação
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

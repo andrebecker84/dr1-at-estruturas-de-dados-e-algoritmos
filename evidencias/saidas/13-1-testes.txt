@@ -1,0 +1,38 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ ls estruturas algoritmos tests
+estruturas:
+ __init__.py       arvore_diretorios.py   hashtable.py     lista_encadeada.py   pilha_fila.py
+ arvore_busca.py   arvore_expressao.py    lista_dupla.py   metricas.py
+
+algoritmos:
+ __init__.py   busca.py   dinamica.py   indexador.py   ordenacao.py   selecao.py   simulador.py
+
+tests:
+ __init__.py   test_arvores_dinamica.py   test_hash_pilha_fila.py   test_motor.py
+ __main__.py   test_buscas_ordenacao.py   test_listas.py
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 -m tests
+Testes automatizados (unittest): uma linha por classe de teste, na ordem dos exercícios
+───────────────────────────────────────────────────────────────────────────────────────
+classe de teste             exercícios   testes  resultado  o que confere
+──────────────────────────  ───────────  ──────  ─────────  ────────────────────────────────────────────────────────────────────────────────
+TestBuscas                  1                 5         ok  linear e binária: posição, -1, limite 2⌊log₂n⌋+2 e pré-condição
+TestSinglyLinkedList        1, 10             5         ok  operações, cauda após remoções, posição contra list e mensagens de erro
+TestOrdenacoesQuadraticas   2                 3         ok  bubble, selection, insertion e BST iguais ao sorted(); contagens do pior caso
+TestBST                     2, 3, 6, 12       3         ok  insert/delete contra lista ordenada, altura, degeneração e chave customizada
+TestQuickSortQuickSelect    3, 9              6         ok  quicksort com 4 shorts e 2 pivôs, quickselect = sorted()[k], partição estável
+TestSelecao                 3                 3         ok  dedup lenta = rápida = dict.fromkeys; k menores nas três versões; k inválido
+TestHashTable               4, 8, 12          6         ok  put/get/delete contra dict, rehash, chave ausente e colisões adversárias
+TestArvoreExpressao         5                 4         ok  montagem, recursiva = iterativa = eval, entradas inválidas e árvore profunda
+TestPilhaFila               5                 3         ok  LIFO/FIFO, overflow, underflow, capacidade inválida e fila circular contra deque
+TestSimulador               6                 3         ok  contagens do exemplo, consistência com 3.000 eventos e índice em ordem
+TestDiretorios              7                 4         ok  walk em pré-ordem, validações de caminho, política de delete e path stacks
+TestProgramacaoDinamica     8, 12             6         ok  memo = pura = força bruta, chamadas lineares, árvore de estados e Levenshtein
+TestDoublyLinkedListEDeque  11                5         ok  pontas, erros, 12 sequências de 3.000 operações contra collections.deque
+TestConsultas               12                6         ok  400 consultas aleatórias contra set, precedência, inválidas e AND adaptativo
+TestRanqueamentoESugestao   12                3         ok  ranking em ordem, sugestões e poda que não muda a resposta
+TestTokenizacaoEIndice      12                3         ok  tokens normalizados, ocorrências batem com o texto, BST = chaves da hashtable
+68 testes em 2,3 s
+[OK] os 68 testes passam
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

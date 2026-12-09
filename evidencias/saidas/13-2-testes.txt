@@ -1,0 +1,9 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 -m unittest discover -s tests -t .
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 2.409s
+
+OK
+becker@alienwarePC  ~/DR1_AT  v3.15.2  2s
+❯

@@ -1,0 +1,29 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex08_programacao_dinamica.py 1
+Exercício 8 · Tarefa 1: min_coins(amount, coins) por recursão pura, moedas (1, 3, 4)
+────────────────────────────────────────────────────────────────────────────────────
+min_coins(0) = 0 · min_coins(v) = 1 + min(min_coins(v − c) para cada moeda c ≤ v) · sem moeda que caiba: infinito
+amount  mínimo   chamadas  subproblemas distintos  chamadas por subproblema  profundidade     ms
+──────  ──────  ─────────  ──────────────────────  ────────────────────────  ────────────  ─────
+     5       2         15                       6                       2,5             6    0,0
+    10       3        168                      11                      15,3            11    0,1
+    15       4      1.869                      16                     116,8            16    0,5
+    20       5     20.736                      21                     987,4            21    6,0
+    25       7    229.970                      26                   8.845,0            26   68,9
+    30       8  2.550.408                      31                  82.271,2            31  824,7
+distintos = amount + 1 (todo valor de 0 a amount reaparece) · chamadas: C(v) = 1 + C(v−1) + C(v−3) + C(v−4)
+a equação x⁴ = x³ + x + 1 tem raiz φ ≈ 1,618: as chamadas crescem ~1,62× por unidade de amount, Θ(φⁿ), exponencial
+
+conferência com força bruta e o contraexemplo do guloso
+───────────────────────────────────────────────────────
+amount  coins               min_coins                uma solução ótima  guloso (maior moeda primeiro)       igual à força bruta
+──────  ──────────────────  ─────────  ───────────────────────────────  ──────────────────────────────────  ───────────────────
+     6  (1, 3, 4)                   2                3 + 3  (2 moedas)  4 + 1 + 1  (3 moedas)                               sim
+    11  (5, 7)               infinito                      sem solução  sem solução                                         sim
+     7  (2, 4)               infinito                      sem solução  sem solução                                         sim
+     0  (1, 3, 4)                   0                       (0 moedas)    (0 moedas)                                        sim
+    63  (1, 5, 10, 25, 50)          5  50 + 10 + 1 + 1 + 1  (5 moedas)  50 + 10 + 1 + 1 + 1  (5 moedas)                     sim
+    30  (1, 15, 25)                 2              15 + 15  (2 moedas)  25 + 1 + 1 + 1 + 1 + 1  (6 moedas)                  sim
+o guloso acerta com moedas reais, mas erra em 6 com (1, 3, 4) e em 30 com (1, 15, 25): é por isso que o problema pede PD
+becker@alienwarePC  ~/DR1_AT  v3.15.2  0s
+❯

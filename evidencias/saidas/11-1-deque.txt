@@ -1,0 +1,25 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex11_deque.py 1
+Exercício 11 · Tarefa 1: DoublyLinkedList com nós prev/next e duas sentinelas
+─────────────────────────────────────────────────────────────────────────────
+operação         devolve                                                      depois           len  ponteiros escritos  invariantes
+───────────────  ───────────────────────────────────────────────────────────  ───────────────  ───  ──────────────────  ───────────
+is_empty()       True                                                         []                 0                   0          sim
+insert_first(2)  None                                                         [2]                1                   4          sim
+insert_first(1)  None                                                         [1 ⇄ 2]            2                   4          sim
+insert_last(3)   None                                                         [1 ⇄ 2 ⇄ 3]        3                   4          sim
+insert_last(4)   None                                                         [1 ⇄ 2 ⇄ 3 ⇄ 4]    4                   4          sim
+is_empty()       False                                                        [1 ⇄ 2 ⇄ 3 ⇄ 4]    4                   0          sim
+delete_first()   1                                                            [2 ⇄ 3 ⇄ 4]        3                   2          sim
+delete_last()    4                                                            [2 ⇄ 3]            2                   2          sim
+delete_last()    3                                                            [2]                1                   2          sim
+delete_first()   2                                                            []                 0                   2          sim
+is_empty()       True                                                         []                 0                   0          sim
+delete_first()   EstruturaVaziaError: delete_first(): a estrutura está vazia  []                 0                   0          sim
+delete_last()    EstruturaVaziaError: delete_last(): a estrutura está vazia   []                 0                   0          sim
+insert_last(7)   None                                                         [7]                1                   4          sim
+ida pelos next: [1, 2, 3, 4, 5] · volta pelos prev: [5, 4, 3, 2, 1]
+sentinelas: cabeça ⇄ [nós reais] ⇄ cauda; todo nó real tem prev e next preenchidos, então inserir e remover nas pontas não tem caso especial
+inserção escreve 4 ponteiros, remoção escreve 2 (e zera os do nó removido): O(1) com qualquer tamanho
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯

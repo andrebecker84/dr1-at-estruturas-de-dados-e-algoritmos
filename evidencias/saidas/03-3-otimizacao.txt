@@ -1,0 +1,15 @@
+becker@alienwarePC  ~/DR1_AT  v3.15.2
+❯ python3 ex03_otimizacao.py 3
+Exercício 3 · Tarefa 3: k_smallest_bst com 2.000 valores, em três ordens de inserção
+────────────────────────────────────────────────────────────────────────────────────
+inserção     altura h  comparações para construir  nós visitados k = 1  nós visitados k = 10  nós visitados k = 200
+───────────  ────────  ──────────────────────────  ───────────────────  ────────────────────  ─────────────────────
+aleatória          23                      24.179                   13                    29                    405
+crescente       1.999                   1.999.000                    2                    20                    400
+decrescente     1.999                   1.999.000                2.001                 2.010                  2.200
+[OK] os k menores da BST conferem com sorted(entrada)[:k] nas três árvores
+aleatória: h = 23, perto de 2·log₂ n ≈ 22, e a busca custa O(h + k) · crescente: a raiz já é o menor, O(k)
+mas construir a árvore crescente custou n(n−1)/2 comparações
+decrescente: a árvore vira uma lista encadeada pela esquerda; o menor está no fundo e qualquer k custa O(n) só para chegar a ele
+becker@alienwarePC  ~/DR1_AT  v3.15.2  1s
+❯
