@@ -1551,6 +1551,6 @@ Vídeo de 5 a 8 minutos, no Google Drive institucional, com permissão de visual
 pessoa com o link. Ele cobre um exemplo de instrumentação e como ele sustenta a análise, um caso de
 borda tratado e a justificativa de uma otimização.
 
-<!-- video: -->
-**Link do vídeo:** a inserir.
+<!-- video: https://drive.google.com/file/d/1JPRa4WRnoO6xYAp0Xh4QUcKu66NJZuBK/view?usp=sharing -->
+**Link do vídeo:** [assistir no Google Drive](https://drive.google.com/file/d/1JPRa4WRnoO6xYAp0Xh4QUcKu66NJZuBK/view?usp=sharing)
 <!-- /video -->
